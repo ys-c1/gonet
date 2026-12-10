@@ -1,0 +1,134 @@
+===== ordering verification @ 2026-12-11T04:21:53+08:00 =====
+----- go version -----
+go version go1.26.8 linux/amd64
+----- go vet ./... -----
+----- go test ./... -----
+?   	gonet/cmd/gonet	[no test files]
+?   	gonet/cmd/ordverify	[no test files]
+ok  	gonet/internal/ack	0.008s
+ok  	gonet/internal/backlog	0.007s
+ok  	gonet/internal/backlogq	0.006s
+ok  	gonet/internal/cgroup	0.002s
+ok  	gonet/internal/csum	0.002s
+ok  	gonet/internal/dedup	0.004s
+ok  	gonet/internal/fragment	0.002s
+ok  	gonet/internal/imagecache	0.003s
+?   	gonet/internal/model	[no test files]
+ok  	gonet/internal/nscheck	0.003s
+ok  	gonet/internal/offset	0.003s
+ok  	gonet/internal/ordering	0.091s
+ok  	gonet/internal/overlay	0.018s
+ok  	gonet/internal/partition	0.018s
+ok  	gonet/internal/poller	0.018s
+ok  	gonet/internal/portmap	0.002s
+ok  	gonet/internal/retention	0.002s
+ok  	gonet/internal/ringbuf	0.002s
+ok  	gonet/internal/tcpwindow	0.002s
+ok  	gonet/internal/volumes	0.002s
+ok  	gonet/internal/zerocopy	0.002s
+----- go test -race ./internal/ordering -----
+ok  	gonet/internal/ordering	1.437s
+----- benchmark -----
+goos: linux
+goarch: amd64
+pkg: gonet/internal/ordering
+cpu: 13th Gen Intel(R) Core(TM) i7-13620H
+BenchmarkPushInOrder-16               	32620106	        37.84 ns/op	       0 B/op	       0 allocs/op
+BenchmarkPushReorderBurst-16          	   10000	    103070 ns/op	   50427 B/op	      12 allocs/op
+BenchmarkPushParallelPartitions-16    	11713579	       101.3 ns/op	       0 B/op	       0 allocs/op
+PASS
+ok  	gonet/internal/ordering	3.612s
+----- SLO verifier (16 partitions, window reorder) -----
+{
+  "generatedAt": "2026-12-11T04:22:00+08:00",
+  "goVersion": "go1.26.8",
+  "scenario": {
+    "latencyTargetMs": 10,
+    "memoryTargetMiB": 64,
+    "note": "题面事故数字作为对照背景；下表为修复后实测。",
+    "reportedLatencyFromMs": 3,
+    "reportedLatencyToMs": 120,
+    "reportedMisordered": 300,
+    "reportedReorders": 1200
+  },
+  "config": {
+    "boundaryEventsPerPart": 1048576,
+    "boundaryPartitions": 8,
+    "eventsPerPartition": 8192,
+    "latencyGateMS": 10,
+    "memLimitMiB": 64,
+    "partitions": 16,
+    "reorderWindow": 32
+  },
+  "incident": {
+    "events": 2000,
+    "reordersDetected": 1200,
+    "naiveMisordered": 4,
+    "delivered": 2000,
+    "deliveredOutOfOrder": 0,
+    "deliveredMisordered": 0,
+    "buffered": 0,
+    "rejected": 0,
+    "stale": 0,
+    "countsExact": true,
+    "latency": {
+      "samples": 2000,
+      "avgMs": 0.000301036,
+      "p50Ms": 0.00016,
+      "p99Ms": 0.00208,
+      "maxMs": 0.015269
+    }
+  },
+  "concurrent": {
+    "partitions": 16,
+    "producersPerPart": 1,
+    "eventsPerPartition": 8192,
+    "pushes": 131072,
+    "delivered": 131072,
+    "buffered": 0,
+    "stale": 0,
+    "rejected": 0,
+    "invariantOk": true,
+    "outOfOrder": 0,
+    "misordered": 0,
+    "latency": {
+      "samples": 131072,
+      "avgMs": 0.0411873245010376,
+      "p50Ms": 0.008944,
+      "p99Ms": 0.468001,
+      "maxMs": 1.09693
+    }
+  },
+  "boundary": {
+    "partitions": 8,
+    "eventsPerPart": 1048576,
+    "startSeq": 2146959360,
+    "endSeq": 2148007935,
+    "crossedInt32": true,
+    "delivered": 8388608,
+    "outOfOrder": 0,
+    "elapsedSec": 0.801770021,
+    "maxSeqExhausted": true
+  },
+  "memory": {
+    "limitBytes": 67108864,
+    "limitMiB": 64,
+    "bufferedEvents": 1048448,
+    "accountedBytes": 67108864,
+    "accountedMiB": 64,
+    "heapGrowthMiB": 53.33214569091797,
+    "rssMiB": 73.671875,
+    "pass": true
+  },
+  "gates": {
+    "boundary_longrun": true,
+    "concurrency_counts": true,
+    "delivery_zero_misordered": true,
+    "incident_1200_reorders_detected": true,
+    "latency_p99_10ms": true,
+    "memory_64mib": true,
+    "partition_zero_out_of_order": true
+  },
+  "pass": true
+}
+===== verification finished @ 2026-12-11T04:22:00+08:00 =====
