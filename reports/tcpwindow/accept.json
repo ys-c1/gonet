@@ -1,0 +1,1549 @@
+{
+  "generatedAt": "2026-12-11T05:19:33+08:00",
+  "host": {
+    "cpus": 16,
+    "goVersion": "go1.26.8",
+    "goarch": "amd64",
+    "goos": "linux",
+    "memTotalMiB": 7837
+  },
+  "naiveIncident": {
+    "windowBytes": 60,
+    "buggyChunkBytes": 120,
+    "headlineSendBytes": 120,
+    "headlineWindowBytes": 60,
+    "oversentBytes": 60,
+    "newSegmentArrivals": 5,
+    "retransmissions": 3,
+    "overflowEvents": 8,
+    "overflowDroppedBytes": 900,
+    "totalWireBytes": 960,
+    "stopWaitGoodputMbPs": 37.30952926614575,
+    "incidentFidelity": true
+  },
+  "acceptPipeline": {
+    "config": {
+      "totalBytes": 134217728,
+      "congWin": 8388608,
+      "recvBuffer": 8388608,
+      "segment": 262144,
+      "queueSegs": 8,
+      "linkRateMBps": 90,
+      "drainChunk": 65536,
+      "verifyPattern": true
+    },
+    "metrics": {
+      "totalBytes": 134217728,
+      "sentBytes": 134217728,
+      "arrivedBytes": 134217728,
+      "deliveredBytes": 134217728,
+      "segments": 512,
+      "overflowEvents": 0,
+      "overflowBytes": 0,
+      "retransmits": 0,
+      "contentMismatches": 0,
+      "maxInFlight": 2621440,
+      "maxWindow": 8388608,
+      "windowViolations": 0,
+      "zeroWindowWaits": 0,
+      "durationMs": 1492.436088,
+      "goodputMBps": 89.93197704021212,
+      "goodputMiBps": 85.76581672688687,
+      "accountedBytes": 10813440
+    },
+    "gates": {
+      "accounted_memory_under_32mib": true,
+      "all_bytes_delivered": true,
+      "content_exact": true,
+      "goodput_ge_60mbps": true,
+      "sent_within_window": true,
+      "window_accounting_identity": true,
+      "zero_overflow": true,
+      "zero_retransmit": true
+    },
+    "pass": true
+  },
+  "concurrency": {
+    "config": {
+      "workers": 16,
+      "bytesPerWorker": 262144,
+      "window": 1048576,
+      "chunk": 4096
+    },
+    "totalBytes": 4194304,
+    "reservedBytes": 4194304,
+    "ackedBytes": 4194304,
+    "finalInFlight": 0,
+    "maxInFlight": 606208,
+    "window": 1048576,
+    "sampledViolations": 0,
+    "controllerViolations": 0,
+    "waitBlocks": 0,
+    "durationMs": 0.137095,
+    "identityOk": true,
+    "gates": {
+      "never_exceed_window": true,
+      "total_bytes_conserved": true,
+      "window_counts_consistent": true
+    },
+    "pass": true
+  },
+  "zeroWindowSoak": {
+    "config": {
+      "cycles": 200,
+      "ringBytes": 131072,
+      "chunk": 16384
+    },
+    "completedCycles": 200,
+    "totalBytes": 104857600,
+    "deliveredBytes": 104857600,
+    "mismatches": 0,
+    "overflowEvents": 0,
+    "windowViolations": 0,
+    "zeroReachedCycles": 200,
+    "cycleTiming": [
+      {
+        "index": 0,
+        "fillMs": 1.109,
+        "recoveryMs": 0.607,
+        "reachedZero": true,
+        "bytes": 524288
+      },
+      {
+        "index": 1,
+        "fillMs": 1.138,
+        "recoveryMs": 0.645,
+        "reachedZero": true,
+        "bytes": 524288
+      },
+      {
+        "index": 2,
+        "fillMs": 1.277,
+        "recoveryMs": 0.725,
+        "reachedZero": true,
+        "bytes": 524288
+      },
+      {
+        "index": 3,
+        "fillMs": 1.289,
+        "recoveryMs": 0.636,
+        "reachedZero": true,
+        "bytes": 524288
+      },
+      {
+        "index": 4,
+        "fillMs": 1.231,
+        "recoveryMs": 0.486,
+        "reachedZero": true,
+        "bytes": 524288
+      },
+      {
+        "index": 5,
+        "fillMs": 1.113,
+        "recoveryMs": 0.519,
+        "reachedZero": true,
+        "bytes": 524288
+      },
+      {
+        "index": 6,
+        "fillMs": 1.121,
+        "recoveryMs": 0.444,
+        "reachedZero": true,
+        "bytes": 524288
+      },
+      {
+        "index": 7,
+        "fillMs": 0.131,
+        "recoveryMs": 0.436,
+        "reachedZero": true,
+        "bytes": 524288
+      },
+      {
+        "index": 8,
+        "fillMs": 0.302,
+        "recoveryMs": 0.426,
+        "reachedZero": true,
+        "bytes": 524288
+      },
+      {
+        "index": 9,
+        "fillMs": 0.128,
+        "recoveryMs": 0.856,
+        "reachedZero": true,
+        "bytes": 524288
+      },
+      {
+        "index": 10,
+        "fillMs": 1.063,
+        "recoveryMs": 0.61,
+        "reachedZero": true,
+        "bytes": 524288
+      },
+      {
+        "index": 11,
+        "fillMs": 1.279,
+        "recoveryMs": 0.573,
+        "reachedZero": true,
+        "bytes": 524288
+      },
+      {
+        "index": 12,
+        "fillMs": 1.125,
+        "recoveryMs": 0.461,
+        "reachedZero": true,
+        "bytes": 524288
+      },
+      {
+        "index": 13,
+        "fillMs": 1.152,
+        "recoveryMs": 0.628,
+        "reachedZero": true,
+        "bytes": 524288
+      },
+      {
+        "index": 14,
+        "fillMs": 1.108,
+        "recoveryMs": 0.423,
+        "reachedZero": true,
+        "bytes": 524288
+      },
+      {
+        "index": 15,
+        "fillMs": 1.189,
+        "recoveryMs": 0.656,
+        "reachedZero": true,
+        "bytes": 524288
+      },
+      {
+        "index": 16,
+        "fillMs": 1.209,
+        "recoveryMs": 0.595,
+        "reachedZero": true,
+        "bytes": 524288
+      },
+      {
+        "index": 17,
+        "fillMs": 1.218,
+        "recoveryMs": 0.564,
+        "reachedZero": true,
+        "bytes": 524288
+      },
+      {
+        "index": 18,
+        "fillMs": 1.103,
+        "recoveryMs": 0.614,
+        "reachedZero": true,
+        "bytes": 524288
+      },
+      {
+        "index": 19,
+        "fillMs": 1.114,
+        "recoveryMs": 0.553,
+        "reachedZero": true,
+        "bytes": 524288
+      },
+      {
+        "index": 20,
+        "fillMs": 1.166,
+        "recoveryMs": 0.724,
+        "reachedZero": true,
+        "bytes": 524288
+      },
+      {
+        "index": 21,
+        "fillMs": 1.113,
+        "recoveryMs": 0.636,
+        "reachedZero": true,
+        "bytes": 524288
+      },
+      {
+        "index": 22,
+        "fillMs": 1.158,
+        "recoveryMs": 0.571,
+        "reachedZero": true,
+        "bytes": 524288
+      },
+      {
+        "index": 23,
+        "fillMs": 0.136,
+        "recoveryMs": 0.595,
+        "reachedZero": true,
+        "bytes": 524288
+      },
+      {
+        "index": 24,
+        "fillMs": 1.203,
+        "recoveryMs": 0.444,
+        "reachedZero": true,
+        "bytes": 524288
+      },
+      {
+        "index": 25,
+        "fillMs": 1.176,
+        "recoveryMs": 0.57,
+        "reachedZero": true,
+        "bytes": 524288
+      },
+      {
+        "index": 26,
+        "fillMs": 0.502,
+        "recoveryMs": 0.487,
+        "reachedZero": true,
+        "bytes": 524288
+      },
+      {
+        "index": 27,
+        "fillMs": 1.105,
+        "recoveryMs": 0.601,
+        "reachedZero": true,
+        "bytes": 524288
+      },
+      {
+        "index": 28,
+        "fillMs": 1.184,
+        "recoveryMs": 0.594,
+        "reachedZero": true,
+        "bytes": 524288
+      },
+      {
+        "index": 29,
+        "fillMs": 1.107,
+        "recoveryMs": 0.597,
+        "reachedZero": true,
+        "bytes": 524288
+      },
+      {
+        "index": 30,
+        "fillMs": 1.189,
+        "recoveryMs": 0.613,
+        "reachedZero": true,
+        "bytes": 524288
+      },
+      {
+        "index": 31,
+        "fillMs": 1.077,
+        "recoveryMs": 0.457,
+        "reachedZero": true,
+        "bytes": 524288
+      },
+      {
+        "index": 32,
+        "fillMs": 1.186,
+        "recoveryMs": 0.586,
+        "reachedZero": true,
+        "bytes": 524288
+      },
+      {
+        "index": 33,
+        "fillMs": 1.187,
+        "recoveryMs": 0.427,
+        "reachedZero": true,
+        "bytes": 524288
+      },
+      {
+        "index": 34,
+        "fillMs": 0.128,
+        "recoveryMs": 0.609,
+        "reachedZero": true,
+        "bytes": 524288
+      },
+      {
+        "index": 35,
+        "fillMs": 1.147,
+        "recoveryMs": 0.55,
+        "reachedZero": true,
+        "bytes": 524288
+      },
+      {
+        "index": 36,
+        "fillMs": 1.223,
+        "recoveryMs": 0.452,
+        "reachedZero": true,
+        "bytes": 524288
+      },
+      {
+        "index": 37,
+        "fillMs": 0.772,
+        "recoveryMs": 0.396,
+        "reachedZero": true,
+        "bytes": 524288
+      },
+      {
+        "index": 38,
+        "fillMs": 0.131,
+        "recoveryMs": 0.436,
+        "reachedZero": true,
+        "bytes": 524288
+      },
+      {
+        "index": 39,
+        "fillMs": 0.25,
+        "recoveryMs": 0.589,
+        "reachedZero": true,
+        "bytes": 524288
+      },
+      {
+        "index": 40,
+        "fillMs": 1.252,
+        "recoveryMs": 0.435,
+        "reachedZero": true,
+        "bytes": 524288
+      },
+      {
+        "index": 41,
+        "fillMs": 0.114,
+        "recoveryMs": 0.557,
+        "reachedZero": true,
+        "bytes": 524288
+      },
+      {
+        "index": 42,
+        "fillMs": 0.132,
+        "recoveryMs": 0.562,
+        "reachedZero": true,
+        "bytes": 524288
+      },
+      {
+        "index": 43,
+        "fillMs": 1.181,
+        "recoveryMs": 0.589,
+        "reachedZero": true,
+        "bytes": 524288
+      },
+      {
+        "index": 44,
+        "fillMs": 1.05,
+        "recoveryMs": 0.642,
+        "reachedZero": true,
+        "bytes": 524288
+      },
+      {
+        "index": 45,
+        "fillMs": 1.111,
+        "recoveryMs": 0.418,
+        "reachedZero": true,
+        "bytes": 524288
+      },
+      {
+        "index": 46,
+        "fillMs": 1.114,
+        "recoveryMs": 0.771,
+        "reachedZero": true,
+        "bytes": 524288
+      },
+      {
+        "index": 47,
+        "fillMs": 1.207,
+        "recoveryMs": 0.569,
+        "reachedZero": true,
+        "bytes": 524288
+      },
+      {
+        "index": 48,
+        "fillMs": 1.087,
+        "recoveryMs": 0.434,
+        "reachedZero": true,
+        "bytes": 524288
+      },
+      {
+        "index": 49,
+        "fillMs": 1.111,
+        "recoveryMs": 0.499,
+        "reachedZero": true,
+        "bytes": 524288
+      },
+      {
+        "index": 50,
+        "fillMs": 0.116,
+        "recoveryMs": 0.523,
+        "reachedZero": true,
+        "bytes": 524288
+      },
+      {
+        "index": 51,
+        "fillMs": 0.145,
+        "recoveryMs": 0.46,
+        "reachedZero": true,
+        "bytes": 524288
+      },
+      {
+        "index": 52,
+        "fillMs": 0.124,
+        "recoveryMs": 0.589,
+        "reachedZero": true,
+        "bytes": 524288
+      },
+      {
+        "index": 53,
+        "fillMs": 1.312,
+        "recoveryMs": 0.47,
+        "reachedZero": true,
+        "bytes": 524288
+      },
+      {
+        "index": 54,
+        "fillMs": 1.223,
+        "recoveryMs": 0.624,
+        "reachedZero": true,
+        "bytes": 524288
+      },
+      {
+        "index": 55,
+        "fillMs": 1.2,
+        "recoveryMs": 0.597,
+        "reachedZero": true,
+        "bytes": 524288
+      },
+      {
+        "index": 56,
+        "fillMs": 1.108,
+        "recoveryMs": 0.484,
+        "reachedZero": true,
+        "bytes": 524288
+      },
+      {
+        "index": 57,
+        "fillMs": 1.15,
+        "recoveryMs": 0.543,
+        "reachedZero": true,
+        "bytes": 524288
+      },
+      {
+        "index": 58,
+        "fillMs": 1.148,
+        "recoveryMs": 0.678,
+        "reachedZero": true,
+        "bytes": 524288
+      },
+      {
+        "index": 59,
+        "fillMs": 1.142,
+        "recoveryMs": 0.501,
+        "reachedZero": true,
+        "bytes": 524288
+      },
+      {
+        "index": 60,
+        "fillMs": 1.115,
+        "recoveryMs": 0.601,
+        "reachedZero": true,
+        "bytes": 524288
+      },
+      {
+        "index": 61,
+        "fillMs": 1.145,
+        "recoveryMs": 0.621,
+        "reachedZero": true,
+        "bytes": 524288
+      },
+      {
+        "index": 62,
+        "fillMs": 0.123,
+        "recoveryMs": 0.426,
+        "reachedZero": true,
+        "bytes": 524288
+      },
+      {
+        "index": 63,
+        "fillMs": 0.283,
+        "recoveryMs": 0.43,
+        "reachedZero": true,
+        "bytes": 524288
+      },
+      {
+        "index": 64,
+        "fillMs": 0.135,
+        "recoveryMs": 0.607,
+        "reachedZero": true,
+        "bytes": 524288
+      },
+      {
+        "index": 65,
+        "fillMs": 0.124,
+        "recoveryMs": 0.554,
+        "reachedZero": true,
+        "bytes": 524288
+      },
+      {
+        "index": 66,
+        "fillMs": 0.118,
+        "recoveryMs": 0.457,
+        "reachedZero": true,
+        "bytes": 524288
+      },
+      {
+        "index": 67,
+        "fillMs": 0.346,
+        "recoveryMs": 0.426,
+        "reachedZero": true,
+        "bytes": 524288
+      },
+      {
+        "index": 68,
+        "fillMs": 0.131,
+        "recoveryMs": 0.497,
+        "reachedZero": true,
+        "bytes": 524288
+      },
+      {
+        "index": 69,
+        "fillMs": 1.151,
+        "recoveryMs": 0.557,
+        "reachedZero": true,
+        "bytes": 524288
+      },
+      {
+        "index": 70,
+        "fillMs": 1.112,
+        "recoveryMs": 0.56,
+        "reachedZero": true,
+        "bytes": 524288
+      },
+      {
+        "index": 71,
+        "fillMs": 1.144,
+        "recoveryMs": 0.547,
+        "reachedZero": true,
+        "bytes": 524288
+      },
+      {
+        "index": 72,
+        "fillMs": 0.127,
+        "recoveryMs": 0.612,
+        "reachedZero": true,
+        "bytes": 524288
+      },
+      {
+        "index": 73,
+        "fillMs": 1.278,
+        "recoveryMs": 0.409,
+        "reachedZero": true,
+        "bytes": 524288
+      },
+      {
+        "index": 74,
+        "fillMs": 1.185,
+        "recoveryMs": 0.631,
+        "reachedZero": true,
+        "bytes": 524288
+      },
+      {
+        "index": 75,
+        "fillMs": 1.18,
+        "recoveryMs": 0.499,
+        "reachedZero": true,
+        "bytes": 524288
+      },
+      {
+        "index": 76,
+        "fillMs": 0.202,
+        "recoveryMs": 0.433,
+        "reachedZero": true,
+        "bytes": 524288
+      },
+      {
+        "index": 77,
+        "fillMs": 0.124,
+        "recoveryMs": 0.509,
+        "reachedZero": true,
+        "bytes": 524288
+      },
+      {
+        "index": 78,
+        "fillMs": 1.311,
+        "recoveryMs": 0.622,
+        "reachedZero": true,
+        "bytes": 524288
+      },
+      {
+        "index": 79,
+        "fillMs": 1.111,
+        "recoveryMs": 0.565,
+        "reachedZero": true,
+        "bytes": 524288
+      },
+      {
+        "index": 80,
+        "fillMs": 1.187,
+        "recoveryMs": 0.623,
+        "reachedZero": true,
+        "bytes": 524288
+      },
+      {
+        "index": 81,
+        "fillMs": 0.13,
+        "recoveryMs": 0.566,
+        "reachedZero": true,
+        "bytes": 524288
+      },
+      {
+        "index": 82,
+        "fillMs": 1.252,
+        "recoveryMs": 0.553,
+        "reachedZero": true,
+        "bytes": 524288
+      },
+      {
+        "index": 83,
+        "fillMs": 1.213,
+        "recoveryMs": 0.652,
+        "reachedZero": true,
+        "bytes": 524288
+      },
+      {
+        "index": 84,
+        "fillMs": 1.199,
+        "recoveryMs": 0.511,
+        "reachedZero": true,
+        "bytes": 524288
+      },
+      {
+        "index": 85,
+        "fillMs": 0.131,
+        "recoveryMs": 0.527,
+        "reachedZero": true,
+        "bytes": 524288
+      },
+      {
+        "index": 86,
+        "fillMs": 1.178,
+        "recoveryMs": 0.583,
+        "reachedZero": true,
+        "bytes": 524288
+      },
+      {
+        "index": 87,
+        "fillMs": 0.466,
+        "recoveryMs": 0.526,
+        "reachedZero": true,
+        "bytes": 524288
+      },
+      {
+        "index": 88,
+        "fillMs": 1.203,
+        "recoveryMs": 0.568,
+        "reachedZero": true,
+        "bytes": 524288
+      },
+      {
+        "index": 89,
+        "fillMs": 1.108,
+        "recoveryMs": 0.647,
+        "reachedZero": true,
+        "bytes": 524288
+      },
+      {
+        "index": 90,
+        "fillMs": 1.321,
+        "recoveryMs": 0.634,
+        "reachedZero": true,
+        "bytes": 524288
+      },
+      {
+        "index": 91,
+        "fillMs": 1.159,
+        "recoveryMs": 0.528,
+        "reachedZero": true,
+        "bytes": 524288
+      },
+      {
+        "index": 92,
+        "fillMs": 0.711,
+        "recoveryMs": 0.596,
+        "reachedZero": true,
+        "bytes": 524288
+      },
+      {
+        "index": 93,
+        "fillMs": 1.249,
+        "recoveryMs": 0.538,
+        "reachedZero": true,
+        "bytes": 524288
+      },
+      {
+        "index": 94,
+        "fillMs": 1.305,
+        "recoveryMs": 0.501,
+        "reachedZero": true,
+        "bytes": 524288
+      },
+      {
+        "index": 95,
+        "fillMs": 1.281,
+        "recoveryMs": 0.467,
+        "reachedZero": true,
+        "bytes": 524288
+      },
+      {
+        "index": 96,
+        "fillMs": 1.12,
+        "recoveryMs": 0.587,
+        "reachedZero": true,
+        "bytes": 524288
+      },
+      {
+        "index": 97,
+        "fillMs": 1.002,
+        "recoveryMs": 0.571,
+        "reachedZero": true,
+        "bytes": 524288
+      },
+      {
+        "index": 98,
+        "fillMs": 1.202,
+        "recoveryMs": 0.587,
+        "reachedZero": true,
+        "bytes": 524288
+      },
+      {
+        "index": 99,
+        "fillMs": 1.209,
+        "recoveryMs": 0.598,
+        "reachedZero": true,
+        "bytes": 524288
+      },
+      {
+        "index": 100,
+        "fillMs": 0.138,
+        "recoveryMs": 0.751,
+        "reachedZero": true,
+        "bytes": 524288
+      },
+      {
+        "index": 101,
+        "fillMs": 1.289,
+        "recoveryMs": 0.484,
+        "reachedZero": true,
+        "bytes": 524288
+      },
+      {
+        "index": 102,
+        "fillMs": 0.124,
+        "recoveryMs": 0.434,
+        "reachedZero": true,
+        "bytes": 524288
+      },
+      {
+        "index": 103,
+        "fillMs": 0.329,
+        "recoveryMs": 0.432,
+        "reachedZero": true,
+        "bytes": 524288
+      },
+      {
+        "index": 104,
+        "fillMs": 1.176,
+        "recoveryMs": 0.604,
+        "reachedZero": true,
+        "bytes": 524288
+      },
+      {
+        "index": 105,
+        "fillMs": 1.172,
+        "recoveryMs": 0.593,
+        "reachedZero": true,
+        "bytes": 524288
+      },
+      {
+        "index": 106,
+        "fillMs": 1.159,
+        "recoveryMs": 0.41,
+        "reachedZero": true,
+        "bytes": 524288
+      },
+      {
+        "index": 107,
+        "fillMs": 1.164,
+        "recoveryMs": 0.596,
+        "reachedZero": true,
+        "bytes": 524288
+      },
+      {
+        "index": 108,
+        "fillMs": 1.162,
+        "recoveryMs": 0.668,
+        "reachedZero": true,
+        "bytes": 524288
+      },
+      {
+        "index": 109,
+        "fillMs": 1.163,
+        "recoveryMs": 0.562,
+        "reachedZero": true,
+        "bytes": 524288
+      },
+      {
+        "index": 110,
+        "fillMs": 0.123,
+        "recoveryMs": 0.443,
+        "reachedZero": true,
+        "bytes": 524288
+      },
+      {
+        "index": 111,
+        "fillMs": 1.394,
+        "recoveryMs": 0.432,
+        "reachedZero": true,
+        "bytes": 524288
+      },
+      {
+        "index": 112,
+        "fillMs": 1.17,
+        "recoveryMs": 0.467,
+        "reachedZero": true,
+        "bytes": 524288
+      },
+      {
+        "index": 113,
+        "fillMs": 1.208,
+        "recoveryMs": 0.601,
+        "reachedZero": true,
+        "bytes": 524288
+      },
+      {
+        "index": 114,
+        "fillMs": 0.135,
+        "recoveryMs": 0.454,
+        "reachedZero": true,
+        "bytes": 524288
+      },
+      {
+        "index": 115,
+        "fillMs": 0.296,
+        "recoveryMs": 0.434,
+        "reachedZero": true,
+        "bytes": 524288
+      },
+      {
+        "index": 116,
+        "fillMs": 1.18,
+        "recoveryMs": 0.585,
+        "reachedZero": true,
+        "bytes": 524288
+      },
+      {
+        "index": 117,
+        "fillMs": 0.123,
+        "recoveryMs": 0.431,
+        "reachedZero": true,
+        "bytes": 524288
+      },
+      {
+        "index": 118,
+        "fillMs": 0.302,
+        "recoveryMs": 0.421,
+        "reachedZero": true,
+        "bytes": 524288
+      },
+      {
+        "index": 119,
+        "fillMs": 1.111,
+        "recoveryMs": 0.634,
+        "reachedZero": true,
+        "bytes": 524288
+      },
+      {
+        "index": 120,
+        "fillMs": 1.157,
+        "recoveryMs": 0.425,
+        "reachedZero": true,
+        "bytes": 524288
+      },
+      {
+        "index": 121,
+        "fillMs": 1.289,
+        "recoveryMs": 0.584,
+        "reachedZero": true,
+        "bytes": 524288
+      },
+      {
+        "index": 122,
+        "fillMs": 1.191,
+        "recoveryMs": 0.61,
+        "reachedZero": true,
+        "bytes": 524288
+      },
+      {
+        "index": 123,
+        "fillMs": 0.143,
+        "recoveryMs": 0.602,
+        "reachedZero": true,
+        "bytes": 524288
+      },
+      {
+        "index": 124,
+        "fillMs": 1.147,
+        "recoveryMs": 0.508,
+        "reachedZero": true,
+        "bytes": 524288
+      },
+      {
+        "index": 125,
+        "fillMs": 1.22,
+        "recoveryMs": 0.59,
+        "reachedZero": true,
+        "bytes": 524288
+      },
+      {
+        "index": 126,
+        "fillMs": 1.186,
+        "recoveryMs": 0.56,
+        "reachedZero": true,
+        "bytes": 524288
+      },
+      {
+        "index": 127,
+        "fillMs": 1.193,
+        "recoveryMs": 0.646,
+        "reachedZero": true,
+        "bytes": 524288
+      },
+      {
+        "index": 128,
+        "fillMs": 1.231,
+        "recoveryMs": 0.605,
+        "reachedZero": true,
+        "bytes": 524288
+      },
+      {
+        "index": 129,
+        "fillMs": 1.209,
+        "recoveryMs": 0.612,
+        "reachedZero": true,
+        "bytes": 524288
+      },
+      {
+        "index": 130,
+        "fillMs": 1.198,
+        "recoveryMs": 0.516,
+        "reachedZero": true,
+        "bytes": 524288
+      },
+      {
+        "index": 131,
+        "fillMs": 1.235,
+        "recoveryMs": 0.434,
+        "reachedZero": true,
+        "bytes": 524288
+      },
+      {
+        "index": 132,
+        "fillMs": 1.199,
+        "recoveryMs": 0.638,
+        "reachedZero": true,
+        "bytes": 524288
+      },
+      {
+        "index": 133,
+        "fillMs": 1.194,
+        "recoveryMs": 0.475,
+        "reachedZero": true,
+        "bytes": 524288
+      },
+      {
+        "index": 134,
+        "fillMs": 1.158,
+        "recoveryMs": 0.474,
+        "reachedZero": true,
+        "bytes": 524288
+      },
+      {
+        "index": 135,
+        "fillMs": 1.182,
+        "recoveryMs": 0.654,
+        "reachedZero": true,
+        "bytes": 524288
+      },
+      {
+        "index": 136,
+        "fillMs": 1.156,
+        "recoveryMs": 0.613,
+        "reachedZero": true,
+        "bytes": 524288
+      },
+      {
+        "index": 137,
+        "fillMs": 1.169,
+        "recoveryMs": 0.604,
+        "reachedZero": true,
+        "bytes": 524288
+      },
+      {
+        "index": 138,
+        "fillMs": 0.135,
+        "recoveryMs": 0.459,
+        "reachedZero": true,
+        "bytes": 524288
+      },
+      {
+        "index": 139,
+        "fillMs": 0.112,
+        "recoveryMs": 0.578,
+        "reachedZero": true,
+        "bytes": 524288
+      },
+      {
+        "index": 140,
+        "fillMs": 0.124,
+        "recoveryMs": 0.444,
+        "reachedZero": true,
+        "bytes": 524288
+      },
+      {
+        "index": 141,
+        "fillMs": 0.289,
+        "recoveryMs": 0.5,
+        "reachedZero": true,
+        "bytes": 524288
+      },
+      {
+        "index": 142,
+        "fillMs": 1.279,
+        "recoveryMs": 0.569,
+        "reachedZero": true,
+        "bytes": 524288
+      },
+      {
+        "index": 143,
+        "fillMs": 1.115,
+        "recoveryMs": 0.464,
+        "reachedZero": true,
+        "bytes": 524288
+      },
+      {
+        "index": 144,
+        "fillMs": 1.152,
+        "recoveryMs": 0.549,
+        "reachedZero": true,
+        "bytes": 524288
+      },
+      {
+        "index": 145,
+        "fillMs": 0.134,
+        "recoveryMs": 0.437,
+        "reachedZero": true,
+        "bytes": 524288
+      },
+      {
+        "index": 146,
+        "fillMs": 0.119,
+        "recoveryMs": 0.611,
+        "reachedZero": true,
+        "bytes": 524288
+      },
+      {
+        "index": 147,
+        "fillMs": 0.251,
+        "recoveryMs": 0.615,
+        "reachedZero": true,
+        "bytes": 524288
+      },
+      {
+        "index": 148,
+        "fillMs": 0.381,
+        "recoveryMs": 0.586,
+        "reachedZero": true,
+        "bytes": 524288
+      },
+      {
+        "index": 149,
+        "fillMs": 1.184,
+        "recoveryMs": 0.539,
+        "reachedZero": true,
+        "bytes": 524288
+      },
+      {
+        "index": 150,
+        "fillMs": 0.126,
+        "recoveryMs": 0.434,
+        "reachedZero": true,
+        "bytes": 524288
+      },
+      {
+        "index": 151,
+        "fillMs": 0.364,
+        "recoveryMs": 0.58,
+        "reachedZero": true,
+        "bytes": 524288
+      },
+      {
+        "index": 152,
+        "fillMs": 1.224,
+        "recoveryMs": 0.627,
+        "reachedZero": true,
+        "bytes": 524288
+      },
+      {
+        "index": 153,
+        "fillMs": 1.184,
+        "recoveryMs": 0.558,
+        "reachedZero": true,
+        "bytes": 524288
+      },
+      {
+        "index": 154,
+        "fillMs": 0.131,
+        "recoveryMs": 0.546,
+        "reachedZero": true,
+        "bytes": 524288
+      },
+      {
+        "index": 155,
+        "fillMs": 1.294,
+        "recoveryMs": 0.585,
+        "reachedZero": true,
+        "bytes": 524288
+      },
+      {
+        "index": 156,
+        "fillMs": 1.161,
+        "recoveryMs": 0.605,
+        "reachedZero": true,
+        "bytes": 524288
+      },
+      {
+        "index": 157,
+        "fillMs": 1.226,
+        "recoveryMs": 0.428,
+        "reachedZero": true,
+        "bytes": 524288
+      },
+      {
+        "index": 158,
+        "fillMs": 1.115,
+        "recoveryMs": 0.555,
+        "reachedZero": true,
+        "bytes": 524288
+      },
+      {
+        "index": 159,
+        "fillMs": 1.148,
+        "recoveryMs": 0.58,
+        "reachedZero": true,
+        "bytes": 524288
+      },
+      {
+        "index": 160,
+        "fillMs": 1.156,
+        "recoveryMs": 0.551,
+        "reachedZero": true,
+        "bytes": 524288
+      },
+      {
+        "index": 161,
+        "fillMs": 1.174,
+        "recoveryMs": 0.475,
+        "reachedZero": true,
+        "bytes": 524288
+      },
+      {
+        "index": 162,
+        "fillMs": 1.11,
+        "recoveryMs": 0.623,
+        "reachedZero": true,
+        "bytes": 524288
+      },
+      {
+        "index": 163,
+        "fillMs": 0.133,
+        "recoveryMs": 0.438,
+        "reachedZero": true,
+        "bytes": 524288
+      },
+      {
+        "index": 164,
+        "fillMs": 1.325,
+        "recoveryMs": 0.604,
+        "reachedZero": true,
+        "bytes": 524288
+      },
+      {
+        "index": 165,
+        "fillMs": 1.203,
+        "recoveryMs": 0.598,
+        "reachedZero": true,
+        "bytes": 524288
+      },
+      {
+        "index": 166,
+        "fillMs": 1.188,
+        "recoveryMs": 0.438,
+        "reachedZero": true,
+        "bytes": 524288
+      },
+      {
+        "index": 167,
+        "fillMs": 1.146,
+        "recoveryMs": 0.51,
+        "reachedZero": true,
+        "bytes": 524288
+      },
+      {
+        "index": 168,
+        "fillMs": 1.199,
+        "recoveryMs": 0.618,
+        "reachedZero": true,
+        "bytes": 524288
+      },
+      {
+        "index": 169,
+        "fillMs": 1.203,
+        "recoveryMs": 0.515,
+        "reachedZero": true,
+        "bytes": 524288
+      },
+      {
+        "index": 170,
+        "fillMs": 0.125,
+        "recoveryMs": 0.419,
+        "reachedZero": true,
+        "bytes": 524288
+      },
+      {
+        "index": 171,
+        "fillMs": 0.305,
+        "recoveryMs": 0.433,
+        "reachedZero": true,
+        "bytes": 524288
+      },
+      {
+        "index": 172,
+        "fillMs": 0.112,
+        "recoveryMs": 0.586,
+        "reachedZero": true,
+        "bytes": 524288
+      },
+      {
+        "index": 173,
+        "fillMs": 1.32,
+        "recoveryMs": 0.604,
+        "reachedZero": true,
+        "bytes": 524288
+      },
+      {
+        "index": 174,
+        "fillMs": 1.164,
+        "recoveryMs": 0.637,
+        "reachedZero": true,
+        "bytes": 524288
+      },
+      {
+        "index": 175,
+        "fillMs": 0.132,
+        "recoveryMs": 0.482,
+        "reachedZero": true,
+        "bytes": 524288
+      },
+      {
+        "index": 176,
+        "fillMs": 0.265,
+        "recoveryMs": 0.438,
+        "reachedZero": true,
+        "bytes": 524288
+      },
+      {
+        "index": 177,
+        "fillMs": 1.149,
+        "recoveryMs": 0.583,
+        "reachedZero": true,
+        "bytes": 524288
+      },
+      {
+        "index": 178,
+        "fillMs": 0.69,
+        "recoveryMs": 0.436,
+        "reachedZero": true,
+        "bytes": 524288
+      },
+      {
+        "index": 179,
+        "fillMs": 1.218,
+        "recoveryMs": 0.505,
+        "reachedZero": true,
+        "bytes": 524288
+      },
+      {
+        "index": 180,
+        "fillMs": 1.175,
+        "recoveryMs": 0.424,
+        "reachedZero": true,
+        "bytes": 524288
+      },
+      {
+        "index": 181,
+        "fillMs": 1.2,
+        "recoveryMs": 0.617,
+        "reachedZero": true,
+        "bytes": 524288
+      },
+      {
+        "index": 182,
+        "fillMs": 1.161,
+        "recoveryMs": 0.537,
+        "reachedZero": true,
+        "bytes": 524288
+      },
+      {
+        "index": 183,
+        "fillMs": 0.125,
+        "recoveryMs": 0.435,
+        "reachedZero": true,
+        "bytes": 524288
+      },
+      {
+        "index": 184,
+        "fillMs": 0.329,
+        "recoveryMs": 0.575,
+        "reachedZero": true,
+        "bytes": 524288
+      },
+      {
+        "index": 185,
+        "fillMs": 1.214,
+        "recoveryMs": 0.492,
+        "reachedZero": true,
+        "bytes": 524288
+      },
+      {
+        "index": 186,
+        "fillMs": 1.268,
+        "recoveryMs": 0.587,
+        "reachedZero": true,
+        "bytes": 524288
+      },
+      {
+        "index": 187,
+        "fillMs": 1.142,
+        "recoveryMs": 0.637,
+        "reachedZero": true,
+        "bytes": 524288
+      },
+      {
+        "index": 188,
+        "fillMs": 1.143,
+        "recoveryMs": 0.415,
+        "reachedZero": true,
+        "bytes": 524288
+      },
+      {
+        "index": 189,
+        "fillMs": 0.132,
+        "recoveryMs": 0.46,
+        "reachedZero": true,
+        "bytes": 524288
+      },
+      {
+        "index": 190,
+        "fillMs": 0.297,
+        "recoveryMs": 0.581,
+        "reachedZero": true,
+        "bytes": 524288
+      },
+      {
+        "index": 191,
+        "fillMs": 0.132,
+        "recoveryMs": 0.733,
+        "reachedZero": true,
+        "bytes": 524288
+      },
+      {
+        "index": 192,
+        "fillMs": 1.187,
+        "recoveryMs": 0.583,
+        "reachedZero": true,
+        "bytes": 524288
+      },
+      {
+        "index": 193,
+        "fillMs": 1.123,
+        "recoveryMs": 0.641,
+        "reachedZero": true,
+        "bytes": 524288
+      },
+      {
+        "index": 194,
+        "fillMs": 1.21,
+        "recoveryMs": 0.437,
+        "reachedZero": true,
+        "bytes": 524288
+      },
+      {
+        "index": 195,
+        "fillMs": 1.205,
+        "recoveryMs": 0.584,
+        "reachedZero": true,
+        "bytes": 524288
+      },
+      {
+        "index": 196,
+        "fillMs": 0.969,
+        "recoveryMs": 0.535,
+        "reachedZero": true,
+        "bytes": 524288
+      },
+      {
+        "index": 197,
+        "fillMs": 1.117,
+        "recoveryMs": 0.569,
+        "reachedZero": true,
+        "bytes": 524288
+      },
+      {
+        "index": 198,
+        "fillMs": 1.102,
+        "recoveryMs": 0.432,
+        "reachedZero": true,
+        "bytes": 524288
+      },
+      {
+        "index": 199,
+        "fillMs": 1.098,
+        "recoveryMs": 0.459,
+        "reachedZero": true,
+        "bytes": 524288
+      }
+    ],
+    "firstThirdMedianRecoveryMs": 0.5694999999999999,
+    "lastThirdMedianRecoveryMs": 0.553,
+    "degradationRatio": 0.9710272168568923,
+    "maxRecoveryMs": 0.856,
+    "goroutinesBefore": 1,
+    "goroutinesAfter": 1,
+    "goroutineGrowth": 0,
+    "heapBeforeMiB": 2.851959228515625,
+    "heapAfterMiB": 0.510101318359375,
+    "heapDriftRatio": 1.038707633829585,
+    "durationMs": 344.882,
+    "gates": {
+      "all_bytes_delivered_exact": true,
+      "all_cycles_completed": true,
+      "every_cycle_reaches_zero_window": true,
+      "goroutine_no_leak": true,
+      "memory_no_drift": true,
+      "recovery_no_degradation": true,
+      "zero_overflow_and_violation": true
+    },
+    "pass": true
+  },
+  "memory": {
+    "rssMiB": 7.16796875,
+    "rssHwmMiB": 14.4609375,
+    "heapAllocMiB": 0.5168991088867188,
+    "heapSysMiB": 18.875,
+    "limitMib": 32,
+    "pass": true,
+    "source": "/proc/self/status VmRSS/VmHWM"
+  },
+  "gates": {
+    "concurrent_window_counts_consistent": true,
+    "content_exact_end_to_end": true,
+    "goodput_ge_60mbps": true,
+    "incident_replay_fidelity_120vs60_3retrans_8overflow": true,
+    "memory_under_32mib": true,
+    "send_within_window": true,
+    "zero_buffer_overflow": true,
+    "zero_retransmit": true,
+    "zero_window_longrun_no_degradation": true
+  },
+  "pass": true
+}
