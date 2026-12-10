@@ -1,0 +1,8 @@
+# 构建产物
+/pollerverify
+/cmd/pollerverify/pollerverify
+*.test
+*.out
+
+# 编辑器/系统
+.DS_Store

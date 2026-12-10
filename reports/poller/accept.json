@@ -1,0 +1,276 @@
+{
+  "taskUid": "reczz28juwxRarHN",
+  "generatedAt": "2026-12-11T05:28:23+08:00",
+  "goVersion": "go1.26.8",
+  "acceptance": {
+    "generatedAt": "2026-12-11T05:28:20+08:00",
+    "config": {
+      "Seed": 20261211,
+      "Clusters": 20,
+      "BatchesPerCluster": 6,
+      "FDs": 16,
+      "MessagesPerBatch": 4,
+      "PayloadMin": 32,
+      "PayloadMax": 224,
+      "ClusterPeriodNS": 19000000,
+      "BatchGapNS": 150000,
+      "ConcurrencyWorkers": 8,
+      "ConcurrencyFDs": 32,
+      "ConcurrencyPerFD": 250,
+      "SoakFrames": 20000,
+      "SoakFDs": 8,
+      "SoakMaxChunk": 16,
+      "MemoryLimitBytes": 16777216
+    },
+    "diagnosis": {
+      "etNaiveSingleRead": {
+        "missedEvents": 120,
+        "delivered": 120,
+        "latencyVirtual": {
+          "samples": 120,
+          "minMs": 0.0018,
+          "p50Ms": 0.4518,
+          "p95Ms": 304.3018,
+          "p99Ms": 304.4518,
+          "maxMs": 304.4518
+        },
+        "note": "每个 ET 唤醒仅消费一帧且不 drain 到 EAGAIN，残留数据要等后续唤醒；"
+      },
+      "ltNaiveRedispatch": {
+        "missedEvents": 0,
+        "rounds": 18092,
+        "dispatchCalls": 480,
+        "fdScanCalls": 289472,
+        "RedundantDispatchesPerFrame": 1,
+        "latencyVirtual": {
+          "samples": 480,
+          "minMs": 0,
+          "p50Ms": 0.03,
+          "p95Ms": 0.07,
+          "p99Ms": 0.07,
+          "maxMs": 0.07
+        },
+        "modeledBusyPct": 4.055715233252267,
+        "note": "LT 保证电平重复通知所以不丢；但无 drain/无阻塞等待时每轮全量扫描+重派发，CPU 随轮次放大。"
+      }
+    },
+    "fixedVirtual": {
+      "events": 120,
+      "sentFrames": 480,
+      "delivered": 480,
+      "seqMismatch": 0,
+      "latencyVirtual": {
+        "samples": 480,
+        "minMs": 0.0018,
+        "p50Ms": 0.0021,
+        "p95Ms": 0.0027,
+        "p99Ms": 0.0027,
+        "maxMs": 0.0027
+      },
+      "counters": {
+        "Rounds": 0,
+        "Notifications": 0,
+        "ReadyFDs": 0,
+        "ReadCalls": 240,
+        "BytesRead": 62963,
+        "DrainLoops": 240,
+        "WouldBlock": 120,
+        "EOFCount": 0,
+        "Frames": 480,
+        "FrameBytes": 61043,
+        "Dispatched": 480,
+        "WorkerJobs": 0,
+        "Errors": 0,
+        "BufferRejects": 0,
+        "MissedEvents": 0
+      },
+      "memPeakBytes": 224,
+      "zeroMiss": true,
+      "orderExact": true
+    },
+    "concurrency": {
+      "workers": 8,
+      "fds": 32,
+      "perFd": 250,
+      "sent": 8000,
+      "delivered": 8000,
+      "recorderSeen": 8000,
+      "uniqueSeqs": 8000,
+      "contentBad": 0,
+      "countersExact": true,
+      "raceClean": true,
+      "counters": {
+        "Rounds": 0,
+        "Notifications": 0,
+        "ReadyFDs": 0,
+        "ReadCalls": 16000,
+        "BytesRead": 665952,
+        "DrainLoops": 16000,
+        "WouldBlock": 8000,
+        "EOFCount": 0,
+        "Frames": 8000,
+        "FrameBytes": 633952,
+        "Dispatched": 8000,
+        "WorkerJobs": 8000,
+        "Errors": 0,
+        "BufferRejects": 0,
+        "MissedEvents": 0
+      },
+      "memPeakBytes": 13858
+    },
+    "soak": {
+      "frames": 20000,
+      "fds": 8,
+      "chunksFed": 283828,
+      "delivered": 20000,
+      "contentBad": 0,
+      "residualBytes": 0,
+      "errors": 0,
+      "memPeakBytes": 210,
+      "heapBeforeMiB": 0.4139404296875,
+      "heapAfterMiB": 0.9674224853515625,
+      "heapGrowthMiB": 0.5534820556640625,
+      "noAnomaly": true
+    },
+    "memory": {
+      "limitBytes": 16777216,
+      "defaultConfigBoundBytes": 1581056,
+      "fixedScenePeakBytes": 224,
+      "soakPeakBytes": 210,
+      "concurrencyPeakBytes": 13858,
+      "budgetGuardWorks": true,
+      "budgetRejects": 25,
+      "rssMiB": 8.66015625,
+      "pass": true
+    },
+    "checks": [
+      {
+        "name": "diagnosis_et_missed_exactly_120",
+        "requirement": "复现题面：朴素 ET 漏派发 120 次可读事件",
+        "measured": 120,
+        "unit": "次",
+        "threshold": "==120",
+        "pass": true,
+        "hard": true,
+        "detail": "120 个唤醒每个只消费一帧且未排空，残留即记一次漏派发；实际交付 120 帧"
+      },
+      {
+        "name": "diagnosis_et_tail_p99_about_300ms",
+        "requirement": "复现题面：ET 漏派发导致读延迟 p99≈300ms",
+        "measured": 304.4518,
+        "unit": "ms",
+        "threshold": "200..400",
+        "pass": true,
+        "hard": true,
+        "detail": "p50=0.452 p95=304.302 p99=304.452 max=304.452（虚拟时钟模型）"
+      },
+      {
+        "name": "diagnosis_lt_poll_amplification",
+        "requirement": "复现题面：LT 不丢事件但轮询/重派发被放大（占用升高机制）",
+        "measured": 289472,
+        "unit": "次 FD 扫描",
+        "threshold": "\u003e10000 且漏派发=0",
+        "pass": true,
+        "hard": true,
+        "detail": "轮数=18092 派发调用=480 全表扫描=289472（ET 对照仅 120 次唤醒）；每帧平均派发 1.00 次；模型忙等占比≈4.1%"
+      },
+      {
+        "name": "fixed_zero_loss_and_order",
+        "requirement": "修复后事件不丢、每 FD 帧序与内容一致",
+        "measured": 480,
+        "unit": "帧",
+        "threshold": "==480",
+        "pass": true,
+        "hard": true,
+        "detail": "发送=480 交付=480 序号/标记不一致=0"
+      },
+      {
+        "name": "fixed_p99_under_10ms_model",
+        "requirement": "修复策略虚拟排队 p99≤10ms",
+        "measured": 0.0027,
+        "unit": "ms",
+        "threshold": "\u003c=10",
+        "pass": true,
+        "hard": true,
+        "detail": "p50=0.0021 p99=0.0027 max=0.0027（确定性模型；本机实测见 realtime 场景）"
+      },
+      {
+        "name": "concurrency_dispatch_counts_exact",
+        "requirement": "并发事件派发时计数正确（atomic + worker 池）",
+        "measured": 8000,
+        "unit": "唯一帧",
+        "threshold": "==8000",
+        "pass": true,
+        "hard": true,
+        "detail": "8 worker × 32 FD × 250；交付=8000 唯一=8000 坏帧/重复=0；frames=8000 dispatched=8000 jobs=8000 errors=0"
+      },
+      {
+        "name": "halfpacket_boundary_longrun",
+        "requirement": "任意半包边界长期运行不异常、内容一致、缓冲归零",
+        "measured": 20000,
+        "unit": "帧",
+        "threshold": "==20000",
+        "pass": true,
+        "hard": true,
+        "detail": "20000 帧切 283828 块随机字节喂入；坏帧=0 残留=0B 错误=0 堆 0.41→0.97MiB"
+      },
+      {
+        "name": "memory_under_16mib",
+        "requirement": "内存（引擎记账/配置上界/峰值）不超过 16MiB，硬上限可强制",
+        "measured": 1.5078125,
+        "unit": "MiB(配置上界)",
+        "threshold": "\u003c=16",
+        "pass": true,
+        "hard": true,
+        "detail": "默认配置静态上界=1.51MiB；固定场景峰值=224B；长稳峰值=210B；预算守卫触发拒绝=25 次；RSS≈8.7MiB（含 Go 运行时，仅诊断）"
+      }
+    ],
+    "pass": true
+  },
+  "realtime": {
+    "frames": 4000,
+    "fds": 64,
+    "sent": 4000,
+    "delivered": 4000,
+    "contentExact": true,
+    "latencyMs": {
+      "samples": 4000,
+      "minMs": 0.000562,
+      "p50Ms": 0.210202,
+      "p95Ms": 0.779168,
+      "p99Ms": 0.907588,
+      "maxMs": 1.015642
+    },
+    "elapsedMs": 2.486555,
+    "gateP99Ms": 10,
+    "pass": true
+  },
+  "occupancy": {
+    "durationMs": 1500,
+    "targetFps": 1000,
+    "fixedEventDrivenCorePct": 3.96,
+    "fixedFrames": 1371,
+    "fixedInjected": 1371,
+    "naiveLTSpinCorePct": 99.53,
+    "spinRounds": 1564743,
+    "spinFrames": 1401,
+    "spinInjected": 1401,
+    "fixedGatePct": 20,
+    "fixedPass": true,
+    "spinContrastOk": true
+  },
+  "gates": {
+    "concurrency_dispatch_counts_exact": true,
+    "diagnosis_et_missed_exactly_120": true,
+    "diagnosis_et_tail_p99_about_300ms": true,
+    "diagnosis_lt_poll_amplification": true,
+    "fixed_p99_under_10ms_model": true,
+    "fixed_zero_loss_and_order": true,
+    "halfpacket_boundary_longrun": true,
+    "memory_under_16mib": true,
+    "occupancy_fixed_le_20pct": true,
+    "occupancy_lt_spin_contrast": true,
+    "realtime_p99_le_10ms": true
+  },
+  "pass": true
+}
