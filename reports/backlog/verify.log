@@ -1,0 +1,59 @@
+===== backlog verification @ 2026-12-11T03:12:36+08:00 =====
+----- go version -----
+go version go1.26.8 linux/amd64
+----- go vet ./... -----
+----- go test ./... -----
+?   	gonet/cmd/backlogverify	[no test files]
+?   	gonet/cmd/gonet	[no test files]
+ok  	gonet/internal/ack	0.004s
+ok  	gonet/internal/backlog	0.080s
+ok  	gonet/internal/backlogq	0.005s
+ok  	gonet/internal/cgroup	0.003s
+ok  	gonet/internal/csum	0.002s
+ok  	gonet/internal/dedup	0.027s
+ok  	gonet/internal/fragment	0.027s
+ok  	gonet/internal/imagecache	0.027s
+?   	gonet/internal/model	[no test files]
+ok  	gonet/internal/nscheck	0.027s
+ok  	gonet/internal/offset	0.027s
+ok  	gonet/internal/ordering	0.027s
+ok  	gonet/internal/overlay	0.028s
+ok  	gonet/internal/partition	0.028s
+ok  	gonet/internal/poller	0.028s
+ok  	gonet/internal/portmap	0.001s
+ok  	gonet/internal/retention	0.001s
+ok  	gonet/internal/ringbuf	0.002s
+ok  	gonet/internal/tcpwindow	0.001s
+ok  	gonet/internal/volumes	0.002s
+ok  	gonet/internal/zerocopy	0.001s
+----- go test -race ./internal/backlog -----
+ok  	gonet/internal/backlog	1.660s
+----- benchmark -----
+goos: linux
+goarch: amd64
+pkg: gonet/internal/backlog
+cpu: 13th Gen Intel(R) Core(TM) i7-13620H
+BenchmarkQueuePushPop-16     	14793236	        82.04 ns/op	       0 B/op	       0 allocs/op
+BenchmarkQueueOverflow-16    	100000000	        11.58 ns/op	       0 B/op	       0 allocs/op
+BenchmarkQueueParallel-16    	 6732314	       181.7 ns/op	       0 B/op	       0 allocs/op
+PASS
+ok  	gonet/internal/backlog	3.877s
+----- SLO verifier (cap=128 burst=2000) -----
+backlog 验收：cap=128 burst=2000 producers=16 pace=20µs rounds=3 soak=3s
+  主场景轮次 1 (pace=20µs): 到达=2000 建连成功=2000 丢弃=0(观测=0) 计数一致=true 成功率=1.0000 时延 p50=0.002ms p95=0.008ms p99=0.026ms max=0.038ms；队列内 p99=0.050ms max=0.034ms 超20ms=0
+  主场景轮次 2 (pace=20µs): 到达=2000 建连成功=2000 丢弃=0(观测=0) 计数一致=true 成功率=1.0000 时延 p50=0.002ms p95=0.007ms p99=0.020ms max=0.029ms；队列内 p99=0.050ms max=0.024ms 超20ms=0
+  主场景轮次 3 (pace=20µs): 到达=2000 建连成功=2000 丢弃=0(观测=0) 计数一致=true 成功率=1.0000 时延 p50=0.002ms p95=0.008ms p99=0.020ms max=0.030ms；队列内 p99=0.020ms max=0.027ms 超20ms=0
+  过载洪峰(无间隔): 到达=2000 建连成功=195 丢弃=1805(观测=1805) 计数一致=true 成功率=0.0975（仅计数门槛，不参与 99% 判定）
+  长稳[reject-new]: 3s pushes=49093546 pop=7547017(消费者=7547017 兜底=0) dropped=41546529 rejNew=41546529 evict=0 len=0 恒等式=true 计数匹配=true goroutine 1→1 泄漏=false
+  长稳[drop-oldest]: 3s pushes=27666494 pop=5905275(消费者=5905275 兜底=0) dropped=21761219 rejNew=0 evict=21761219 len=0 恒等式=true 计数匹配=true goroutine 1→1 泄漏=false
+  确定性满边界锤击: true cycles=20000 pushes=2720000 evicted=160000 popped=2560000
+  内存: 队列固定占用=4.0 KiB；HeapAlloc=0.40 MiB；Sys=13.33 MiB；RSS=4.64 MiB(峰值 4.64 MiB)；门槛=16 MiB → true
+  门槛 concurrency_counts     PASS
+  门槛 boundary_longrun       PASS
+  门槛 drop_counted           PASS
+  门槛 success_rate_99pct     PASS
+  门槛 latency_p99_20ms       PASS
+  门槛 memory_16mib           PASS
+  汇总: 主场景最低成功率=1.0000（门槛 0.99），最差 p99=0.026ms（门槛 20.0ms），洪峰计数精确=true → PASS
+报告已写入 reports/backlog/accept.json
+===== verification finished @ 2026-12-11T03:12:49+08:00 =====

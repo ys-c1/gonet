@@ -1,0 +1,172 @@
+{
+  "generatedAt": "2026-12-11T03:12:49+08:00",
+  "scenario": "cap=128 burst=2000 producers=16 pace=20µs 单 acceptor 排空",
+  "config": {
+    "burst": 2000,
+    "cap": 128,
+    "latencyGateMS": 20,
+    "memLimitMiB": 16,
+    "paceUs": 20,
+    "producers": 16,
+    "rounds": 3,
+    "soakSeconds": 3,
+    "successGate": 0.99
+  },
+  "burstPaced": [
+    {
+      "round": 1,
+      "paceUs": 20,
+      "pushes": 2000,
+      "served": 2000,
+      "consumerServed": 2000,
+      "finalDrained": 0,
+      "dropped": 0,
+      "observedRejected": 0,
+      "countsExact": true,
+      "successRate": 1,
+      "harnessLatency": {
+        "samples": 2000,
+        "avgMs": 0.0027780210000000003,
+        "p50Ms": 0.001798,
+        "p95Ms": 0.008293,
+        "p99Ms": 0.025939,
+        "maxMs": 0.037699
+      },
+      "queueP99Ms": 0.05,
+      "queueMaxMs": 0.034153,
+      "queueOverSlo": 0
+    },
+    {
+      "round": 2,
+      "paceUs": 20,
+      "pushes": 2000,
+      "served": 2000,
+      "consumerServed": 2000,
+      "finalDrained": 0,
+      "dropped": 0,
+      "observedRejected": 0,
+      "countsExact": true,
+      "successRate": 1,
+      "harnessLatency": {
+        "samples": 2000,
+        "avgMs": 0.0025399705,
+        "p50Ms": 0.00177,
+        "p95Ms": 0.006579,
+        "p99Ms": 0.020276,
+        "maxMs": 0.028916
+      },
+      "queueP99Ms": 0.05,
+      "queueMaxMs": 0.023521,
+      "queueOverSlo": 0
+    },
+    {
+      "round": 3,
+      "paceUs": 20,
+      "pushes": 2000,
+      "served": 2000,
+      "consumerServed": 2000,
+      "finalDrained": 0,
+      "dropped": 0,
+      "observedRejected": 0,
+      "countsExact": true,
+      "successRate": 1,
+      "harnessLatency": {
+        "samples": 2000,
+        "avgMs": 0.0025846595,
+        "p50Ms": 0.00186,
+        "p95Ms": 0.007973,
+        "p99Ms": 0.019589,
+        "maxMs": 0.029665
+      },
+      "queueP99Ms": 0.02,
+      "queueMaxMs": 0.027133,
+      "queueOverSlo": 0
+    }
+  ],
+  "overloadFloodAsap": {
+    "round": 0,
+    "paceUs": 0,
+    "pushes": 2000,
+    "served": 195,
+    "consumerServed": 195,
+    "finalDrained": 0,
+    "dropped": 1805,
+    "observedRejected": 1805,
+    "countsExact": true,
+    "successRate": 0.0975,
+    "harnessLatency": {
+      "samples": 195,
+      "avgMs": 0.1633003487179487,
+      "p50Ms": 0.181046,
+      "p95Ms": 0.233438,
+      "p99Ms": 0.24354,
+      "maxMs": 0.253304
+    },
+    "queueP99Ms": 0.5,
+    "queueMaxMs": 0.233328,
+    "queueOverSlo": 0
+  },
+  "soak": [
+    {
+      "policy": "reject-new",
+      "seconds": 3,
+      "pushes": 49093546,
+      "accepted": 7547017,
+      "popped": 7547017,
+      "consumerPopped": 7547017,
+      "finalDrained": 0,
+      "dropped": 41546529,
+      "rejectedNew": 41546529,
+      "evictedOld": 0,
+      "length": 0,
+      "identityOk": true,
+      "counterMatch": true,
+      "goroutinesBefore": 1,
+      "goroutinesAfter": 1,
+      "goroutineLeak": false
+    },
+    {
+      "policy": "drop-oldest",
+      "seconds": 3,
+      "pushes": 27666494,
+      "accepted": 27666494,
+      "popped": 5905275,
+      "consumerPopped": 5905275,
+      "finalDrained": 0,
+      "dropped": 21761219,
+      "rejectedNew": 0,
+      "evictedOld": 21761219,
+      "length": 0,
+      "identityOk": true,
+      "counterMatch": true,
+      "goroutinesBefore": 1,
+      "goroutinesAfter": 1,
+      "goroutineLeak": false
+    }
+  ],
+  "deterministicHammer": {
+    "detail": "cycles=20000 pushes=2720000 evicted=160000 popped=2560000",
+    "ok": true
+  },
+  "memory": {
+    "queueBytes": 4096,
+    "queueMiB": 0.00390625,
+    "heapAllocBytes": 416208,
+    "heapMiB": 0.3969268798828125,
+    "sysBytes": 13981960,
+    "rssBytes": 4866048,
+    "rssMiB": 4.640625,
+    "rssHwmBytes": 4866048,
+    "limitBytes": 16777216,
+    "pass": true
+  },
+  "gates": {
+    "boundary_longrun": true,
+    "concurrency_counts": true,
+    "drop_counted": true,
+    "latency_p99_20ms": true,
+    "memory_16mib": true,
+    "success_rate_99pct": true
+  },
+  "pass": true
+}
