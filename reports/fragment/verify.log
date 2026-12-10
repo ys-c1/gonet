@@ -1,0 +1,71 @@
+===== fragment verification @ 2026-12-11T03:36:43+08:00 =====
+----- go version -----
+go version go1.26.8 linux/amd64
+----- gofmt check (internal/fragment, cmd/fragverify) -----
+gofmt clean
+----- go vet ./... -----
+----- go test -count=1 ./... -----
+?   	gonet/cmd/fragverify	[no test files]
+?   	gonet/cmd/gonet	[no test files]
+ok  	gonet/internal/ack	0.004s
+ok  	gonet/internal/backlog	0.010s
+ok  	gonet/internal/backlogq	0.005s
+ok  	gonet/internal/cgroup	0.010s
+ok  	gonet/internal/csum	0.003s
+ok  	gonet/internal/dedup	0.004s
+ok  	gonet/internal/fragment	0.424s
+ok  	gonet/internal/imagecache	0.002s
+?   	gonet/internal/model	[no test files]
+ok  	gonet/internal/nscheck	0.002s
+ok  	gonet/internal/offset	0.002s
+ok  	gonet/internal/ordering	0.002s
+ok  	gonet/internal/overlay	0.002s
+ok  	gonet/internal/partition	0.002s
+ok  	gonet/internal/poller	0.006s
+ok  	gonet/internal/portmap	0.003s
+ok  	gonet/internal/retention	0.002s
+ok  	gonet/internal/ringbuf	0.002s
+ok  	gonet/internal/tcpwindow	0.002s
+ok  	gonet/internal/volumes	0.002s
+ok  	gonet/internal/zerocopy	0.002s
+----- go test -race -count=1 ./internal/fragment/ -----
+ok  	gonet/internal/fragment	3.948s
+----- benchmark: BenchmarkReassemble100 -----
+goos: linux
+goarch: amd64
+pkg: gonet/internal/fragment
+cpu: 13th Gen Intel(R) Core(TM) i7-13620H
+BenchmarkReassemble100-16    	    3397	    374762 ns/op	 1075234 B/op	     724 allocs/op
+PASS
+ok  	gonet/internal/fragment	1.321s
+----- SLO verifier (100 msgs @ MTU1500, 6 faults; gates 2ms / 32MiB) -----
+fragment 验收：MTU=1500 maxFrags=128 rounds=51 并发=16x100 边界循环=400 驱逐循环=1000 内存上限=32MiB 时延门槛=2.00ms
+[1/6] 故障混合场景（100 报文，6 个注入故障，乱序到达）...
+      成功=94 明确失败=6 错误内容=0 类别=map[checksum_mismatch:2 conflict:2 incomplete:2] 结局精确=true 乱序一致=true
+      朴素无校验对照：2 个翻转报文被静默拼错=2；按到达顺序裸拼接不符=99；注入保真=true
+      重组耗时(含收尾) min=0.172ms p50=0.353 p95=0.521 p99=0.534 max=0.534（门槛 p95≤2.00）
+[2/6] 健康 100 报文吞吐计时...
+      内容逐字节正确=true；min=0.178 p50=0.390 p95=0.569 max=0.614ms
+[3/6] 并发重组（16 worker × 100 报文，共享 Reassembler）...
+      调用方成功=1600 异常=0；Stats completed=1600 failed=0；会话残留=0  held=0B；恒等式=true 计数精确=true
+[4/6] 最大分片边界顺序长稳（每报文恰好 128 片 / 192000 字节，400 轮，乱序）...
+      completed=400 failed=0 内容错=0 残留会话=0 held=0B peak=192000B；首窗中位=0.030ms 尾窗中位=0.029ms p95=0.158ms 退化比=0.95 不退化=true
+[5/6] 最大分片边界并发（8 worker × 50 轮）与 TTL 驱逐千轮...
+      并发边界 completed=400/400 failed=0 内容错=0 计数精确=true
+      TTL 驱逐 cycles=1000 超时计数=1000 残留会话=0 held=0B；Heap 0.39→0.39MiB（增长 -0.01）clean=true
+[6/6] 内存口径与 32MiB 硬预算强制实验...
+      负载 HeapAlloc=0.39MiB RSS=7.41MiB(HWM 17.13)；压力峰值记账=32.00MiB（上限 32MiB）越界拒绝=true pass=true
+
+----- 门槛 -----
+  zero_wrong_content                 PASS
+  latency_scene100_p95_under_2ms     PASS
+  latency_happy100_p95_under_2ms     PASS
+  ooo_result_consistent              PASS
+  concurrency_counts_exact           PASS
+  memory_under_32mib                 PASS
+  fault_injection_fidelity           PASS
+  fault_scene_6_explicit_errors      PASS
+  max_boundary_longrun_no_degrade    PASS
+汇总：全部门槛通过 ✅
+报告已写入 reports/fragment/accept.json
+===== verification finished @ 2026-12-11T03:36:50+08:00 =====

@@ -1,0 +1,136 @@
+{
+  "generatedAt": "2026-12-11T03:36:50+08:00",
+  "config": {
+    "boundPerWorker": 50,
+    "boundWorkers": 8,
+    "concPerWorker": 100,
+    "concWorkers": 16,
+    "evictCycles": 1000,
+    "latencyGateMS": 2,
+    "maxFragments": 128,
+    "memLimitMiB": 32,
+    "messages": 100,
+    "mtu": 1500,
+    "rounds": 51,
+    "soakCycles": 400
+  },
+  "scene100FaultMix": {
+    "messages": 100,
+    "fragmentsFed": 688,
+    "successes": 94,
+    "explicitFailures": 6,
+    "wrongContent": 0,
+    "kindCounts": {
+      "checksum_mismatch": 2,
+      "conflict": 2,
+      "incomplete": 2
+    },
+    "outcomesExact": true,
+    "oooConsistent": true,
+    "naiveCorruptSilentWrong": 2,
+    "naiveArrivalOrderWrong": 99,
+    "injectionFidelityOk": true,
+    "timing": {
+      "rounds": 51,
+      "minMs": 0.172211,
+      "avgMs": 0.35389,
+      "p50Ms": 0.352642,
+      "p95Ms": 0.520917,
+      "p99Ms": 0.534442,
+      "maxMs": 0.534442
+    }
+  },
+  "happy100Timing": {
+    "contentExact": true,
+    "timing": {
+      "rounds": 51,
+      "minMs": 0.177806,
+      "avgMs": 0.376613,
+      "p50Ms": 0.389508,
+      "p95Ms": 0.569394,
+      "p99Ms": 0.614086,
+      "maxMs": 0.614086
+    }
+  },
+  "concurrency": {
+    "workers": 16,
+    "perWorker": 100,
+    "messages": 1600,
+    "callerOk": 1600,
+    "callerBad": 0,
+    "statsCompleted": 1600,
+    "statsFailed": 0,
+    "activeSessions": 0,
+    "bytesHeld": 0,
+    "fragmentsIn": 7195,
+    "fragmentsMerged": 7195,
+    "fragmentsDuplicate": 0,
+    "fragmentsRejected": 0,
+    "identityOk": true,
+    "countsExact": true
+  },
+  "boundarySequential": {
+    "mode": "sequential-max-fragments",
+    "cycles": 400,
+    "maxFragments": 128,
+    "maxMessageBytes": 192000,
+    "completed": 400,
+    "failed": 0,
+    "contentWrong": 0,
+    "activeSessions": 0,
+    "bytesHeld": 0,
+    "peakBytes": 192000,
+    "firstWindowMedianMs": 0.030218,
+    "lastWindowMedianMs": 0.028753,
+    "lastWindowP95Ms": 0.157649,
+    "degradationRatio": 0.9515189622079555,
+    "noDegradation": true
+  },
+  "boundaryConcurrent": {
+    "workers": 8,
+    "perWorker": 50,
+    "messages": 400,
+    "maxFragments": 128,
+    "completed": 400,
+    "failed": 0,
+    "contentWrong": 0,
+    "activeSessions": 0,
+    "bytesHeld": 0,
+    "countsExact": true
+  },
+  "ttlEvictionSoak": {
+    "cycles": 1000,
+    "maxFragments": 128,
+    "timeoutFailures": 1000,
+    "failed": 1000,
+    "activeSessions": 0,
+    "bytesHeld": 0,
+    "heapBeforeMiB": 0.39348602294921875,
+    "heapAfterMiB": 0.388092041015625,
+    "heapGrowthMiB": -0.00539398193359375,
+    "clean": true
+  },
+  "memory": {
+    "limitMiB": 32,
+    "workloadHeapAllocMiB": 0.39038848876953125,
+    "rssMiB": 7.40625,
+    "rssHwmMiB": 17.12890625,
+    "pressureSessions": 32,
+    "pressurePeakBytes": 33554432,
+    "pressureHeldBytes": 33554432,
+    "limitEnforced": true,
+    "pass": true
+  },
+  "gates": {
+    "concurrency_counts_exact": true,
+    "fault_injection_fidelity": true,
+    "fault_scene_6_explicit_errors": true,
+    "latency_happy100_p95_under_2ms": true,
+    "latency_scene100_p95_under_2ms": true,
+    "max_boundary_longrun_no_degrade": true,
+    "memory_under_32mib": true,
+    "ooo_result_consistent": true,
+    "zero_wrong_content": true
+  },
+  "pass": true
+}

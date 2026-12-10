@@ -5,10 +5,10 @@ import "gonet/internal/model"
 
 // Frag 是一个分片。
 type Frag struct {
-	ID    int
-	Off   int
-	Len   int
-	Last  bool
+	ID   int
+	Off  int
+	Len  int
+	Last bool
 }
 
 // Split 按 mtu 切分载荷。
