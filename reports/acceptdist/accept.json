@@ -1,0 +1,273 @@
+{
+  "generatedAt": "2026-12-12T02:43:44+08:00",
+  "scenario": "8 worker 连接分发：惊群治理 + 严格轮询均分 + 定向唤醒 + 时延/内存口径",
+  "goVersion": "go1.26.8",
+  "hostCPU": "13th Gen Intel(R) Core(TM) i7-13620H",
+  "config": {
+    "workers": 8,
+    "connections": 40000,
+    "producers": 16,
+    "queueCapPerWorker": 8192,
+    "connFootprintBytes": 1024,
+    "varianceToMeanMax": 0.2,
+    "wakeHandledRatioMax": 2,
+    "processLatencyMaxMs": 0.5,
+    "rssMaxMiB": 64,
+    "latencySamples": 8000,
+    "singleWorkerConns": 2000
+  },
+  "incident": {
+    "distributionHandled": [
+      11,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "worker0Share": 0.9166666666666666,
+    "distMean": 1.5,
+    "distVariance": 13,
+    "distVarianceToMean": 8.666666666666666,
+    "incidentStats": [
+      {
+        "Worker": 0,
+        "Wake": 13800,
+        "Handled": 13800
+      },
+      {
+        "Worker": 1,
+        "Wake": 6000,
+        "Handled": 172
+      },
+      {
+        "Worker": 2,
+        "Wake": 6000,
+        "Handled": 171
+      },
+      {
+        "Worker": 3,
+        "Wake": 6000,
+        "Handled": 171
+      },
+      {
+        "Worker": 4,
+        "Wake": 6000,
+        "Handled": 171
+      },
+      {
+        "Worker": 5,
+        "Wake": 6000,
+        "Handled": 171
+      },
+      {
+        "Worker": 6,
+        "Wake": 6000,
+        "Handled": 172
+      },
+      {
+        "Worker": 7,
+        "Wake": 6000,
+        "Handled": 172
+      }
+    ],
+    "starvedWakeups": 42000,
+    "starvedHandled": 1200,
+    "starvedWakeHandledRatio": 35,
+    "aggregateWakeHandledRatio": 3.72,
+    "broadcastModelWakeHandledRatio": 8,
+    "broadcastEvents": 15000,
+    "baselineViolatesGates": true
+  },
+  "fixed": {
+    "connections": 40000,
+    "producers": 16,
+    "loadElapsedMs": 11.068,
+    "dispatchErrors": 0,
+    "accepted": 40000,
+    "handledTotal": 40000,
+    "uniqueProcessedIDs": 40000,
+    "duplicateProcessedIDs": 0,
+    "workers": [
+      {
+        "id": 0,
+        "wake": 2,
+        "handled": 5000,
+        "queued": 0
+      },
+      {
+        "id": 1,
+        "wake": 2,
+        "handled": 5000,
+        "queued": 0
+      },
+      {
+        "id": 2,
+        "wake": 2,
+        "handled": 5000,
+        "queued": 0
+      },
+      {
+        "id": 3,
+        "wake": 2,
+        "handled": 5000,
+        "queued": 0
+      },
+      {
+        "id": 4,
+        "wake": 2,
+        "handled": 5000,
+        "queued": 0
+      },
+      {
+        "id": 5,
+        "wake": 2,
+        "handled": 5000,
+        "queued": 0
+      },
+      {
+        "id": 6,
+        "wake": 5,
+        "handled": 5000,
+        "queued": 0
+      },
+      {
+        "id": 7,
+        "wake": 6,
+        "handled": 5000,
+        "queued": 0
+      }
+    ],
+    "handledCounts": [
+      5000,
+      5000,
+      5000,
+      5000,
+      5000,
+      5000,
+      5000,
+      5000
+    ],
+    "wakeCounts": [
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      5,
+      6
+    ],
+    "handledMin": 5000,
+    "handledMax": 5000,
+    "handledRange": 0,
+    "variance": 0,
+    "varianceToMean": 0,
+    "coefficientOfVariation": 0,
+    "wakeTotal": 23,
+    "wakeHandledRatio": 0.000575,
+    "maxWorkerWakeRatio": 0.0012,
+    "modeledQueuedMemBytes": 0,
+    "modeledQueueBoundBytes": 67108864,
+    "handlerWithRecorderLatency": {
+      "count": 40000,
+      "avgMs": 0.000071407875,
+      "p50Ms": 0.00006,
+      "p99Ms": 0.000109,
+      "p999Ms": 0.000162,
+      "maxMs": 0.217767,
+      "overBudget0_5msCount": 0
+    }
+  },
+  "latencyPhase": {
+    "workers": 8,
+    "connections": 8000,
+    "processLatency": {
+      "count": 8000,
+      "avgMs": 0.000067669375,
+      "p50Ms": 0.00006,
+      "p99Ms": 0.000132,
+      "p999Ms": 0.000162,
+      "maxMs": 0.010742,
+      "overBudget0_5msCount": 0
+    },
+    "p999UnderBudget": true,
+    "maxUnderBudget": true,
+    "pass": true
+  },
+  "singleWakerBoundary": {
+    "firstDispatchWakeVector": [
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "firstDispatchHandledVector": [
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "firstWakeTotal": 1,
+    "after15MoreHandledVector": [
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "exactSingleWaker": true,
+    "followUpEachExactlyTwo": true,
+    "pass": true
+  },
+  "singleWorkerBoundary": {
+    "workers": 1,
+    "connections": 2000,
+    "handled": [
+      2000
+    ],
+    "wakeHandledRatio": 0.0005,
+    "processLatency": {
+      "count": 2000,
+      "avgMs": 0.000066892,
+      "p50Ms": 0.00006,
+      "p99Ms": 0.000088,
+      "p999Ms": 0.000704,
+      "maxMs": 0.007789,
+      "overBudget0_5msCount": 0
+    },
+    "pass": true
+  },
+  "memory": {
+    "vmRssMiB": 4.51953125,
+    "vmHwmMiB": 7.66015625,
+    "rusageMaxRssMiB": 21.77734375,
+    "heapInuseMiB": 0.828125,
+    "gateMiB": 64,
+    "pass": true
+  },
+  "gates": {
+    "varianceToMeanLt0_20": true,
+    "wakeHandledRatioLt2": true,
+    "perConnLatencyP999Lt0_5ms": true,
+    "rssPeakMiBLt64": true,
+    "countsConsistentNoLossNoDup": true,
+    "singleWakerBoundary": true,
+    "singleWorkerBoundary": true,
+    "incidentBaselineDetected": true
+  },
+  "ok": true
+}

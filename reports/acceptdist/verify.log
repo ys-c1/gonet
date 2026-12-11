@@ -1,0 +1,94 @@
+===== acceptdist verification @ 2026-12-12T02:43:40+08:00 =====
+----- go version -----
+go version go1.26.8 linux/amd64
+----- gofmt check（本任务交付包）-----
+gofmt: clean
+----- go vet ./... -----
+----- go test -count=1 ./... -----
+?   	gonet/cmd/acceptdistverify	[no test files]
+?   	gonet/cmd/gonet	[no test files]
+ok  	gonet/internal/acceptdist	0.046s
+ok  	gonet/internal/ack	0.008s
+ok  	gonet/internal/backlog	0.009s
+ok  	gonet/internal/backlogq	0.004s
+ok  	gonet/internal/cgroup	0.007s
+ok  	gonet/internal/congestion	0.006s
+ok  	gonet/internal/connpool	0.006s
+ok  	gonet/internal/connrate	0.007s
+ok  	gonet/internal/csum	0.006s
+ok  	gonet/internal/dedup	0.005s
+ok  	gonet/internal/dnscache	0.004s
+ok  	gonet/internal/drain	0.007s
+ok  	gonet/internal/epollshock	0.011s
+ok  	gonet/internal/flowctl	0.006s
+ok  	gonet/internal/fragment	0.008s
+ok  	gonet/internal/halfclose	0.007s
+ok  	gonet/internal/imagecache	0.014s
+ok  	gonet/internal/keepalive	0.007s
+ok  	gonet/internal/metrics	0.004s
+?   	gonet/internal/model	[no test files]
+ok  	gonet/internal/nagle	0.012s
+ok  	gonet/internal/nat	0.008s
+ok  	gonet/internal/nscheck	0.009s
+ok  	gonet/internal/offset	0.006s
+ok  	gonet/internal/ordering	0.005s
+ok  	gonet/internal/overlay	0.007s
+ok  	gonet/internal/partition	0.003s
+ok  	gonet/internal/pmtu	0.003s
+ok  	gonet/internal/poller	0.011s
+ok  	gonet/internal/portmap	0.006s
+ok  	gonet/internal/proxyproto	0.005s
+ok  	gonet/internal/retention	0.005s
+ok  	gonet/internal/retransmit	0.003s
+ok  	gonet/internal/reuseport	0.006s
+ok  	gonet/internal/ringbuf	0.004s
+ok  	gonet/internal/rstpath	0.003s
+ok  	gonet/internal/tcpwindow	0.003s
+ok  	gonet/internal/tlssession	0.002s
+ok  	gonet/internal/tracing	0.002s
+ok  	gonet/internal/volumes	0.002s
+ok  	gonet/internal/zerocopy	0.002s
+----- go test -race ./internal/acceptdist ./internal/epollshock -----
+ok  	gonet/internal/acceptdist	1.075s
+ok  	gonet/internal/epollshock	1.008s
+----- benchmark (200ms each) -----
+goos: linux
+goarch: amd64
+pkg: gonet/internal/acceptdist
+cpu: 13th Gen Intel(R) Core(TM) i7-13620H
+BenchmarkDefaultHandle-16    	 9285570	        25.63 ns/op
+BenchmarkPoolDispatch-16     	 1925866	       160.2 ns/op
+BenchmarkPoolEndToEnd-16     	 1930204	       161.9 ns/op	         0.0001340 p99-ms
+PASS
+ok  	gonet/internal/acceptdist	1.324s
+----- quantitative acceptance verifier (8 workers / 40000 conns) -----
+===== acceptdist 量化验收 =====
+报告：reports/acceptdist/accept.json
+Go go1.26.8 · 13th Gen Intel(R) Core(TM) i7-13620H · GOMAXPROCS=16
+
+[事故基线复现]
+  分布向量 [11 1 0 0 0 0 0 0] → worker0 占比 91.67%，Fano(方差/均值)=8.667（红线 < 0.20，事故≈9）
+  7 个饥饿 worker：唤醒 42000 / 处理 1200 = 35.0（红线 < 2）；全量合计比 3.72；纯广播模型比 8
+  旧形态被指标判定为不达标：true
+
+[修复后 Pool 主场景]
+  8 worker × 16 生产者派发 40000 条，耗时 11.1ms，派发错误 0
+  每 worker 处理量 [5000 5000 5000 5000 5000 5000 5000 5000]（min=5000 max=5000 极差=0）
+  Fano=0.00000000（红线<0.20）CV=0.000000；唤醒合计 23 / 处理 40000 = 0.0006（红线<2，单 worker 最大 0.0012）
+  一致性：accepted=40000 handled=40000 唯一ID=40000 重复=0
+  单连接处理时延（8000 样本，仅 Handler）：avg=0.00007 p99=0.00013 p999=0.00016 max=0.01074 ms；超 0.5ms 样本=0
+  时延门槛：p999<0.5ms → PASS（max 字面 <0.5ms：PASS，max 仅作调度尾噪证据）
+  主场景（含 ID 记账）时延 max=0.21777 ms
+  记账队列上界 64 MiB（8 worker×8192 cap×1024B）；当前在队记账 0 B
+  进程内存：VmRSS=4.52 MiB VmHWM=7.66 MiB rusageMaxRSS=21.78 MiB HeapInuse=0.83 MiB（红线 64）→ true
+
+[边界]
+  单连接单唤醒：wake=[1 0 0 0 0 0 0 0] handled=[1 0 0 0 0 0 0 0]（期望各仅 worker0=1）精确=true；再发15条后 handled=[2 2 2 2 2 2 2 2] 每worker=2：true → true
+  单 worker 边界：2000 条全归 worker0=[2000]，唤醒比=0.0005，处理 max=0.00779ms → true
+
+[门槛判定]
+  方差<0.20: PASS | 唤醒比<2: PASS | 时延<0.5ms: PASS | 内存<64MiB: PASS
+  计数一致无丢重: PASS | 单唤醒边界: PASS | 单worker边界: PASS | 事故基线复现: PASS
+
+总体结果：PASS ✅ 全部验收口径通过
+===== verification finished @ 2026-12-12T02:43:44+08:00 =====
