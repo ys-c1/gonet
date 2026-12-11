@@ -1,0 +1,86 @@
+===== flowctl verification @ 2026-12-12T05:44:57+08:00 =====
+----- go version -----
+go version go1.26.8 linux/amd64
+----- gofmt -----
+----- go vet ./... -----
+----- go test ./internal/flowctl -----
+ok  	gonet/internal/flowctl	0.291s
+----- go test -race ./internal/flowctl -----
+ok  	gonet/internal/flowctl	4.758s
+----- benchmark -----
+goos: linux
+goarch: amd64
+pkg: gonet/internal/flowctl
+cpu: 13th Gen Intel(R) Core(TM) i7-13620H
+BenchmarkQuotaRequest-16            	24233613	        50.00 ns/op	       0 B/op	       0 allocs/op
+BenchmarkQuotaRequestParallel-16    	 7108705	       167.7 ns/op	       0 B/op	       0 allocs/op
+PASS
+ok  	gonet/internal/flowctl	2.633s
+----- 参考：全量测试（imagecache.TestEvict 在 HEAD 上即有 map 迭代顺序相关的偶发失败，与本模块无关） -----
+?   	gonet/cmd/gonet	[no test files]
+?   	gonet/cmd/quotaverify	[no test files]
+ok  	gonet/internal/acceptdist	0.010s
+ok  	gonet/internal/ack	0.002s
+ok  	gonet/internal/backlog	0.007s
+ok  	gonet/internal/backlogq	0.005s
+ok  	gonet/internal/cgroup	0.009s
+ok  	gonet/internal/congestion	0.009s
+ok  	gonet/internal/connpool	0.005s
+ok  	gonet/internal/connrate	0.007s
+ok  	gonet/internal/csum	0.011s
+ok  	gonet/internal/dedup	0.015s
+ok  	gonet/internal/dnscache	0.007s
+ok  	gonet/internal/drain	0.004s
+ok  	gonet/internal/epollshock	0.005s
+ok  	gonet/internal/flowctl	0.329s
+ok  	gonet/internal/fragment	0.006s
+ok  	gonet/internal/halfclose	0.010s
+ok  	gonet/internal/imagecache	0.003s
+ok  	gonet/internal/keepalive	0.009s
+ok  	gonet/internal/metrics	0.005s
+?   	gonet/internal/model	[no test files]
+ok  	gonet/internal/nagle	0.006s
+ok  	gonet/internal/nat	0.009s
+ok  	gonet/internal/nscheck	0.003s
+ok  	gonet/internal/offset	0.004s
+ok  	gonet/internal/ordering	0.012s
+ok  	gonet/internal/overlay	0.013s
+ok  	gonet/internal/partition	0.010s
+ok  	gonet/internal/pmtu	0.003s
+ok  	gonet/internal/poller	0.008s
+ok  	gonet/internal/portmap	0.006s
+ok  	gonet/internal/proxyproto	0.004s
+ok  	gonet/internal/retention	0.003s
+ok  	gonet/internal/retransmit	0.002s
+ok  	gonet/internal/reuseport	0.002s
+ok  	gonet/internal/ringbuf	0.002s
+ok  	gonet/internal/rstpath	0.002s
+ok  	gonet/internal/tcpwindow	0.002s
+ok  	gonet/internal/tlssession	0.002s
+ok  	gonet/internal/tracing	0.002s
+ok  	gonet/internal/volumes	0.002s
+ok  	gonet/internal/zerocopy	0.002s
+----- acceptance verifier (limit=64KiB oversize=96KiB retries=1200) -----
+flowctl 配额验收：上限=65536B 超限申请=98304B 重试=1200 判定预算=50µs 内存上限=16MiB
+
+事故复现：旧实现接受 98304B（已用 98304B），随后 1200 次重试全部无回执丢弃=1200 回执=0
+新实现：超限当场拒绝=true 带回执=true；1200 次重试全部授予=1200；无回执丢弃=0
+判定时延：avg=0.0001ms p50=0.0000ms p95=0.0001ms p99=0.0001ms max=0.1210ms 超预算=2
+并发：32×20000 请求=640000 回执=640000 观测回执=640000 分类和=640000 一致=true 无回执丢弃=0 并发 p50/p99/p999=0.0012/0.0062/0.1453ms 超预算=1609
+边界：200000 轮，等于上限接受=200000 拒绝=0，上限+1 接受=0 拒绝=200000，无回执丢弃=0，时延前半/后半 p99=0.0001/0.0001ms 退化=false
+内存：单对象固定=197496B 堆增量=0.00MiB RSS=3.68MiB(峰值 6.32MiB) 门槛=16MiB → true
+
+门槛：
+  all_requests_have_receipt          PASS
+  concurrent_counts_match            PASS
+  concurrent_p99_le_0p05ms           PASS
+  decision_outliers_lt_0p01pct       PASS
+  decision_p99_le_0p05ms             PASS
+  exact_limit_boundary               PASS
+  incident_fidelity                  PASS
+  memory_le_16mib                    PASS
+  oversize_rejected_with_receipt     PASS
+  zero_silent_drops                  PASS
+
+报告已写入 reports/flowctl/accept.json
+===== verification finished @ 2026-12-12T05:45:07+08:00 =====
