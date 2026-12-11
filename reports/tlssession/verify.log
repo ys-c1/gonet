@@ -1,0 +1,91 @@
+===== tlssession verification @ 2026-12-12T02:34:10+08:00 =====
+----- go version -----
+go version go1.26.8 linux/amd64
+----- go vet ./... -----
+----- go build ./... -----
+----- go test -count=1 ./... -----
+?   	gonet/cmd/gonet	[no test files]
+ok  	gonet/cmd/tlssessionverify	0.005s
+ok  	gonet/internal/acceptdist	0.006s
+ok  	gonet/internal/ack	0.005s
+ok  	gonet/internal/backlog	0.007s
+ok  	gonet/internal/backlogq	0.011s
+ok  	gonet/internal/cgroup	0.005s
+ok  	gonet/internal/congestion	0.013s
+ok  	gonet/internal/connpool	0.006s
+ok  	gonet/internal/connrate	0.006s
+ok  	gonet/internal/csum	0.006s
+ok  	gonet/internal/dedup	0.006s
+ok  	gonet/internal/dnscache	0.004s
+ok  	gonet/internal/drain	0.003s
+ok  	gonet/internal/epollshock	0.003s
+ok  	gonet/internal/flowctl	0.003s
+ok  	gonet/internal/fragment	0.003s
+ok  	gonet/internal/halfclose	0.006s
+ok  	gonet/internal/imagecache	0.008s
+ok  	gonet/internal/keepalive	0.008s
+ok  	gonet/internal/metrics	0.008s
+?   	gonet/internal/model	[no test files]
+ok  	gonet/internal/nagle	0.005s
+ok  	gonet/internal/nat	0.005s
+ok  	gonet/internal/nscheck	0.003s
+ok  	gonet/internal/offset	0.005s
+ok  	gonet/internal/ordering	0.004s
+ok  	gonet/internal/overlay	0.004s
+ok  	gonet/internal/partition	0.005s
+ok  	gonet/internal/pmtu	0.005s
+ok  	gonet/internal/poller	0.004s
+ok  	gonet/internal/portmap	0.005s
+ok  	gonet/internal/proxyproto	0.002s
+ok  	gonet/internal/retention	0.003s
+ok  	gonet/internal/retransmit	0.002s
+ok  	gonet/internal/reuseport	0.002s
+ok  	gonet/internal/ringbuf	0.002s
+ok  	gonet/internal/rstpath	0.004s
+ok  	gonet/internal/tcpwindow	0.002s
+ok  	gonet/internal/tlssession	0.154s
+ok  	gonet/internal/tracing	0.003s
+ok  	gonet/internal/volumes	0.002s
+ok  	gonet/internal/zerocopy	0.002s
+----- go test -race -count=3 ./internal/tlssession -----
+ok  	gonet/internal/tlssession	2.004s
+----- benchmark (Resume 热路径 / 并发 / 边界拒绝 / LRU 签发) -----
+goos: linux
+goarch: amd64
+pkg: gonet/internal/tlssession
+cpu: 13th Gen Intel(R) Core(TM) i7-13620H
+BenchmarkResumeHit-16                  	 3866967	        62.49 ns/op	       0 B/op	       0 allocs/op
+BenchmarkResumeParallel-16             	 1971859	       128.9 ns/op	       0 B/op	       0 allocs/op
+BenchmarkResumeExhaustedBoundary-16    	 3637983	        63.99 ns/op	       0 B/op	       0 allocs/op
+BenchmarkPutWithLRU-16                 	 1302655	       186.3 ns/op	     114 B/op	       4 allocs/op
+PASS
+ok  	gonet/internal/tlssession	1.421s
+----- SLO verifier (cap=2, expired=120, p99<60ms, mem<32MiB) -----
+tlssession 验收：票据上限=2，过期票=120，握手 p99<60ms，内存<32MiB
+基线事故回放（无锁 check-then-act 交错）：cap=2，6 个并发调用的读-判断先于写回，放行 6 次（题面为 6），最终存储 Uses=1，丢更新 5，保真=true
+上限并发：256 路×256 次，观测复用=2，Store=2，票据 Uses=2，计数一致=true，Resume p99=1.2112ms max=7.6157ms，吞吐 4676005 ops/s
+多票一致：32 张票各限 2，观测=64 Store=64，逐票精确=true 总一致=true
+过期拒绝：120 张过期票成功=0；120 次同票突发成功=0；过期拒绝计数=240，全拒=true
+墙钟 TTL：80ms TTL 内早复用=true，sleep 120ms 后 64 路并发过期成功=0，拒绝=true
+边界：第三次拒绝=true；到顶后 64×64 突发放行=0，收尾 Uses=2；拒绝/成功吞吐比=0.984（成功 16369808 / 拒绝 16105536 ops/s），零突发=true 吞吐门槛=true
+握手时延：16 路×1000 次，端到端 p50=0.0004ms p99=0.0915ms max=0.7982ms；Resume 仅 p99=0.0884ms；门槛=true
+内存：LRU cap=10000 签 100000 条后表内=10000 淘汰=90000；TTL 3 轮×20000 清理=60000 剩余=0；HeapAlloc=0.60MiB HeapSys=14.28MiB RSS=5.65MiB HWM=11.98MiB（上限 32），门槛=true
+门槛 expiredRejected              PASS
+门槛 handshakeLatencyUnder60ms    PASS
+门槛 memoryUnder32MiB             PASS
+门槛 boundaryNoDegrade            PASS
+门槛 reuseCapExact                PASS
+门槛 concurrentCountsConsistent   PASS
+报告已写入 /home/ys/feedback/uidreczz28k9WE4kqAJ/reports/tlssession/accept.json
+全部门槛通过
+----- accept.json gates -----
+{
+  "boundaryNoDegrade": true,
+  "concurrentCountsConsistent": true,
+  "expiredRejected": true,
+  "handshakeLatencyUnder60ms": true,
+  "memoryUnder32MiB": true,
+  "reuseCapExact": true
+}
+pass = True
+===== verification finished @ 2026-12-12T02:34:16+08:00 =====

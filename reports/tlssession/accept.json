@@ -1,0 +1,135 @@
+{
+  "generatedAt": "2026-12-12T02:38:02+08:00",
+  "scenario": "会话票据：上限并发复用、过期拒绝、60ms 握手时延、32MiB 内存、上限边界不退化",
+  "goVersion": "go1.26.8",
+  "config": {
+    "reuseCap": 2,
+    "expiredTickets": 120,
+    "expiredBurst": 120,
+    "latencyGateMs": 60,
+    "memLimitMiB": 32,
+    "capWorkers": 256,
+    "capAttempts": 256
+  },
+  "baselineRepro": {
+    "cap": 2,
+    "concurrentCalls": 6,
+    "interleaving": "all six read-check phases precede every write-back",
+    "naiveReuses": 6,
+    "finalStoredUses": 1,
+    "overCap": 4,
+    "lostUpdates": 5,
+    "incidentFidelity": true
+  },
+  "cap": {
+    "cap": 2,
+    "workers": 256,
+    "attemptsPerWorker": 256,
+    "totalCalls": 65536,
+    "observedReuses": 2,
+    "storeReused": 2,
+    "ticketUses": 2,
+    "countsConsistent": true,
+    "stormWallMs": 10.23,
+    "opsPerSec": 6405996.237689283,
+    "resumeLatency": {
+      "samples": 65536,
+      "avgMs": 0.022327483474731444,
+      "p50Ms": 0.000086,
+      "p95Ms": 0.000613,
+      "p99Ms": 0.345064,
+      "maxMs": 8.074139
+    },
+    "gateCapExact": true,
+    "gateLatencyP99Under60ms": true
+  },
+  "multiTicket": {
+    "tickets": 32,
+    "maxPerTicket": 2,
+    "workers": 128,
+    "attemptsPerWorker": 200,
+    "observedReuses": 64,
+    "storeReused": 64,
+    "allTicketsExact": true,
+    "consistent": true
+  },
+  "expired": {
+    "expiredTickets": 120,
+    "ticketAttempts": 120,
+    "ticketSuccesses": 0,
+    "burstAttempts": 120,
+    "burstSuccesses": 0,
+    "rejectExpiredTotal": 240,
+    "gateAllRejected": true
+  },
+  "wallClock": {
+    "ttlMs": 80,
+    "sleepMs": 120,
+    "earlySuccess": true,
+    "concurrentCalls": 64,
+    "expiredSuccesses": 0,
+    "gateRejected": true
+  },
+  "boundary": {
+    "cap": 2,
+    "thirdCallRejected": true,
+    "burstWorkers": 64,
+    "burstAttempts": 64,
+    "burstSuccesses": 0,
+    "finalUses": 2,
+    "rejectMaxUses": 4097,
+    "serialOps": 200000,
+    "successPathOpsPerSec": 16268614.34517607,
+    "rejectPathOpsPerSec": 16161392.840551455,
+    "throughputRatio": 0.9934093031926589,
+    "gateZeroBurst": true,
+    "gateThroughputRatioGe0.5": true
+  },
+  "handshakeLatency": {
+    "workers": 16,
+    "perWorker": 1000,
+    "handshakeLatency": {
+      "samples": 16000,
+      "avgMs": 0.0037185955,
+      "p50Ms": 0.000334,
+      "p95Ms": 0.001716,
+      "p99Ms": 0.082375,
+      "maxMs": 1.361711
+    },
+    "resumeOnlyLatency": {
+      "samples": 16000,
+      "avgMs": 0.0031593404375,
+      "p50Ms": 0.00017,
+      "p95Ms": 0.001363,
+      "p99Ms": 0.079862,
+      "maxMs": 1.168751
+    },
+    "gateHandshakeP99Under60ms": true
+  },
+  "memory": {
+    "lruCap": 10000,
+    "lruPuts": 100000,
+    "lruFinalTickets": 10000,
+    "lruEvicted": 90000,
+    "ttlRounds": 3,
+    "ttlPerRound": 20000,
+    "ttlPurged": 60000,
+    "ttlFinalTickets": 0,
+    "heapAllocMiB": 0.6168365478515625,
+    "heapSysMiB": 14.21875,
+    "rssMiB": 6.01171875,
+    "rssHwmMiB": 11.7734375,
+    "limitMiB": 32,
+    "measuredByProcfs": true,
+    "gateRssAndHwmUnder32MiB": true
+  },
+  "gates": {
+    "boundaryNoDegrade": true,
+    "concurrentCountsConsistent": true,
+    "expiredRejected": true,
+    "handshakeLatencyUnder60ms": true,
+    "memoryUnder32MiB": true,
+    "reuseCapExact": true
+  },
+  "pass": true
+}

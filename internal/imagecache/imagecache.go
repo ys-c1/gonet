@@ -6,12 +6,14 @@ type Layer struct {
 	Digest string
 	Size   int64
 	Used   int
+	seq    int // 插入序号：Used 相同时确定性地优先淘汰最早插入的层
 }
 
 // Cache 是定容缓存。
 type Cache struct {
 	cap   int64
 	used  int64
+	seq   int
 	items map[string]*Layer
 }
 
@@ -39,15 +41,20 @@ func (c *Cache) Put(l Layer) (string, bool) {
 		old.Size = l.Size
 		return "", false
 	}
-	c.items[l.Digest] = &Layer{Digest: l.Digest, Size: l.Size}
+	c.seq++
+	c.items[l.Digest] = &Layer{Digest: l.Digest, Size: l.Size, seq: c.seq}
 	c.used += l.Size
 	first := ""
 	for c.used > c.cap && len(c.items) > 0 {
 		victim := ""
 		min := -1
+		minSeq := 0
 		for d, x := range c.items {
-			if min < 0 || x.Used < min {
+			// Used 最少；Used 相同（典型如多个从未 Get 的新层）时按插入
+			// 序号取最早者，避免依赖 Go map 的随机迭代顺序导致淘汰结果抖动。
+			if min < 0 || x.Used < min || (x.Used == min && x.seq < minSeq) {
 				min = x.Used
+				minSeq = x.seq
 				victim = d
 			}
 		}
