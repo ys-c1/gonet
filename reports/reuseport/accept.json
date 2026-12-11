@@ -1,0 +1,157 @@
+{
+  "taskUid": "reczz28k9WE4hnyu",
+  "generatedAt": "2026-12-12T02:37:52+08:00",
+  "goVersion": "go1.26.8",
+  "accident": {
+    "flows": 10,
+    "listeners": 3,
+    "sourceOnlyCounts": [
+      0,
+      0,
+      10
+    ],
+    "maxPerListener": 10,
+    "idleListeners": 2,
+    "allToOneListener": true,
+    "counts3": [
+      5,
+      3,
+      2
+    ],
+    "movedOnGrowTo4": 7,
+    "movedOnShrinkTo2": 6,
+    "movedReproducesSeven": true
+  },
+  "spread": {
+    "flows": 10,
+    "listeners": 3,
+    "counts3": [
+      4,
+      3,
+      3
+    ],
+    "usedListeners": 3,
+    "skew3": 1,
+    "counts4": [
+      3,
+      3,
+      2,
+      2
+    ],
+    "movedOnGrowTo4": 2,
+    "movedBound": 2,
+    "failureRate": 0,
+    "rejected": 0,
+    "admitCalls": 50000,
+    "routeStability": true,
+    "routeMovedToNew": 5085
+  },
+  "concurrency": {
+    "workers": 8,
+    "flows": 20000,
+    "serialCounts": [
+      5000,
+      5000,
+      5000,
+      5000
+    ],
+    "concurrentCounts": [
+      5000,
+      5000,
+      5000,
+      5000
+    ],
+    "distributionEqual": true,
+    "admitted": 20000,
+    "missed": 0,
+    "inconsistentSnapshots": 0,
+    "failureRate": 0
+  },
+  "boundary": {
+    "rounds": 200,
+    "lostConnections": 0,
+    "badDistributions": 0,
+    "reorderMoved": 0,
+    "roundTripDrift": 0,
+    "migratedTotal": 3600,
+    "arrivedAtSingleSolo": 200
+  },
+  "memory": {
+    "capacity": 65536,
+    "heapBytes": 3493000,
+    "heapMiB": 3.3311843872070312,
+    "perEntryBytes": 53.2989501953125,
+    "declaredEntryBytes": 64,
+    "maxCapacityBytes": 16777216,
+    "budgetBytes": 33554432
+  },
+  "checks": [
+    {
+      "name": "accident_modulo_migrates_seven",
+      "hard": false,
+      "pass": true,
+      "detail": "取模重散列 3→4 迁移 7 条（题面 7）"
+    },
+    {
+      "name": "accident_source_only_all_to_one",
+      "hard": false,
+      "pass": true,
+      "detail": "只按源地址散列时 [0 0 10]"
+    },
+    {
+      "name": "concurrent_distribution_consistent",
+      "hard": true,
+      "pass": true,
+      "detail": "串行 [5000 5000 5000 5000] / 并发 [5000 5000 5000 5000]"
+    },
+    {
+      "name": "failure_rate_below_0.01pct",
+      "hard": true,
+      "pass": true,
+      "detail": "失败率 0.000000%（0/50000）"
+    },
+    {
+      "name": "listener_count_boundary_no_degrade",
+      "hard": true,
+      "pass": true,
+      "detail": "200 轮：丢 0，退化 0，漂移 0"
+    },
+    {
+      "name": "member_change_migration_le_2",
+      "hard": true,
+      "pass": true,
+      "detail": "3→4 迁移 2 条（上限 2）"
+    },
+    {
+      "name": "memory_under_32mib",
+      "hard": true,
+      "pass": true,
+      "detail": "实测 3.33 MiB，满容量上界 16.00 MiB"
+    },
+    {
+      "name": "migration_at_lower_bound",
+      "hard": true,
+      "pass": true,
+      "detail": "迁移 2 条 = 计数差下界 2"
+    },
+    {
+      "name": "reorder_moves_nothing",
+      "hard": true,
+      "pass": true,
+      "detail": "成员列表重排迁移 0 条"
+    },
+    {
+      "name": "route_moves_only_to_new_member",
+      "hard": false,
+      "pass": true,
+      "detail": "加入新成员后只迁向新成员（5085 条）"
+    },
+    {
+      "name": "same_source_spread_across_listeners",
+      "hard": true,
+      "pass": true,
+      "detail": "10 条同源连接覆盖 3/3 个监听者，极差 1"
+    }
+  ],
+  "pass": true
+}
