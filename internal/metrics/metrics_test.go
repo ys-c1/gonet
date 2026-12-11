@@ -20,3 +20,20 @@ func TestMetrics(t *testing.T) {
 		t.Fatal("负数应截断为 0")
 	}
 }
+
+// TestRejectRate 复现报表事故：5000 次建连、300 个被拒，
+// 报表必须显示 6%，而不是漏记后显示的 0.1%。
+func TestRejectRate(t *testing.T) {
+	c := Counter{Accepted: 4700, Rejected: 300}
+	if r := RejectRate(c); r < 0.0599 || r > 0.0601 {
+		t.Fatalf("拒绝率应为 6%%，实际 %v", r)
+	}
+	// 被拒 300 个完全没进统计时（旧故障），口径给出 0.1%——这是错误值。
+	wrong := Counter{Accepted: 4700}
+	if r := RejectRate(wrong); r != 0 {
+		t.Fatalf("漏记拒绝时应明确为 0 而非伪造比例：%v", r)
+	}
+	if r := RejectRate(Counter{}); r != 0 {
+		t.Fatalf("零尝试应为 0：%v", r)
+	}
+}
