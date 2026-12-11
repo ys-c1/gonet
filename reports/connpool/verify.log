@@ -1,0 +1,78 @@
+===== connpool verification @ 2026-12-12T02:19:41+08:00 =====
+----- go version -----
+go version go1.26.8 linux/amd64
+----- go vet ./... -----
+----- go test ./... -----
+?   	gonet/cmd/connpoolverify	[no test files]
+?   	gonet/cmd/gonet	[no test files]
+ok  	gonet/internal/acceptdist	0.005s
+ok  	gonet/internal/ack	0.006s
+ok  	gonet/internal/backlog	0.012s
+ok  	gonet/internal/backlogq	0.018s
+ok  	gonet/internal/cgroup	0.010s
+ok  	gonet/internal/congestion	0.011s
+ok  	gonet/internal/connpool	0.296s
+ok  	gonet/internal/connrate	0.007s
+ok  	gonet/internal/csum	0.004s
+ok  	gonet/internal/dedup	0.003s
+ok  	gonet/internal/dnscache	0.004s
+ok  	gonet/internal/drain	0.003s
+ok  	gonet/internal/epollshock	0.011s
+ok  	gonet/internal/flowctl	0.013s
+ok  	gonet/internal/fragment	0.008s
+ok  	gonet/internal/halfclose	0.003s
+ok  	gonet/internal/imagecache	0.004s
+ok  	gonet/internal/keepalive	0.003s
+ok  	gonet/internal/metrics	0.007s
+?   	gonet/internal/model	[no test files]
+ok  	gonet/internal/nagle	0.006s
+ok  	gonet/internal/nat	0.003s
+ok  	gonet/internal/nscheck	0.006s
+ok  	gonet/internal/offset	0.014s
+ok  	gonet/internal/ordering	0.014s
+ok  	gonet/internal/overlay	0.009s
+ok  	gonet/internal/partition	0.005s
+ok  	gonet/internal/pmtu	0.009s
+ok  	gonet/internal/poller	0.010s
+ok  	gonet/internal/portmap	0.010s
+ok  	gonet/internal/proxyproto	0.003s
+ok  	gonet/internal/retention	0.003s
+ok  	gonet/internal/retransmit	0.008s
+ok  	gonet/internal/reuseport	0.004s
+ok  	gonet/internal/ringbuf	0.002s
+ok  	gonet/internal/rstpath	0.004s
+ok  	gonet/internal/tcpwindow	0.003s
+ok  	gonet/internal/tlssession	0.003s
+ok  	gonet/internal/tracing	0.002s
+ok  	gonet/internal/volumes	0.002s
+ok  	gonet/internal/zerocopy	0.002s
+----- go test -race ./internal/connpool -----
+ok  	gonet/internal/connpool	1.354s
+----- benchmark -----
+goos: linux
+goarch: amd64
+pkg: gonet/internal/connpool
+cpu: 13th Gen Intel(R) Core(TM) i7-13620H
+BenchmarkGetPut-16            	 3302725	       110.4 ns/op	       0 B/op	       0 allocs/op
+BenchmarkGetPutParallel-16    	 1528093	       225.1 ns/op	       0 B/op	       0 allocs/op
+BenchmarkAcquireHandoff-16    	 1549876	       246.6 ns/op	       0 B/op	       0 allocs/op
+PASS
+ok  	gonet/internal/connpool	1.689s
+----- SLO verifier (quota=200) -----
+connpool 验收：quota=200 steady=250 路/5.0s burst=400 路/2.0s mem<128MiB
+稳态：窗口 5.01s，取用 340475 次，新建 0 条（0.0/分钟），复用率 0.999，平均等待 池 0.731ms / 实测 0.739ms，峰值存活 200/200
+过载：400 路抢 200 名额，取用 237732 次，新建 2472 废弃 2275，复用率 0.990，平均等待 池 1.676ms / 实测 1.692ms，峰值存活 200
+边界：64 个等待者逐个移交，精确移交=true，重复发放=0，排队平均 1.178ms，收尾 live=200 idle=200
+边界吞吐：充裕(1x名额) 795954 次/秒，耗尽(3x名额) 751597 次/秒（0.94），耗尽排队平均 0.531ms
+混合：取用 18254 废弃 670，重复发放 0，越界样本 0，收尾 live=27
+内存：HeapAlloc 1.13MiB，HeapSys 17.59MiB，RSS 10.23MiB（峰值 16.11MiB），上限 128MiB
+—— 验收摘要 ——
+名额：峰值存活 200/200，峰值在用 200/200
+复用：0.999（要求 ≥0.8），窗口内新建 0 条 = 0.0/分钟（要求 <1200）
+取用等待：实测平均 0.739ms、最大 3.591ms（要求平均 <5ms）
+并发复用计数：实测 340475，池内 340475，恒等式 340475（一致=true）
+边界：精确移交=true，副本=0，排队平均 1.178ms，耗尽/充裕吞吐比 0.94
+内存：RSS 10.23MiB（上限 128MiB）
+报告已写入 reports/connpool/accept.json
+全部门槛通过
+===== verification finished @ 2026-12-12T02:20:00+08:00 =====
