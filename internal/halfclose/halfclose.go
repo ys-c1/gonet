@@ -13,7 +13,25 @@ const (
 	BothClosed
 )
 
-// Shutdown 关闭一个方向。
+// String 返回状态名，便于测试与日志断言。
+func (s State) String() string {
+	switch s {
+	case Open:
+		return "Open"
+	case ReadClosed:
+		return "ReadClosed"
+	case WriteClosed:
+		return "WriteClosed"
+	case BothClosed:
+		return "BothClosed"
+	default:
+		return "Unknown"
+	}
+}
+
+// Shutdown 关闭一个方向：write=true 关写端，write=false 关读端。
+// 重复关闭同一方向返回 model.ErrBadOption，已全关返回 model.ErrClosed，
+// 出错时状态保持不变。
 func Shutdown(s State, write bool) (State, error) {
 	switch s {
 	case Open:
